@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rucoy Wiki SSZ · Catálogo visual</title>
+<style>
+:root{--bg:#10141d;--panel:#1a2230;--panel2:#222d3d;--text:#edf2f8;--muted:#9eacbd;--accent:#e0ad52;--line:#344256;--green:#78c99a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:34px 20px 26px;background:linear-gradient(130deg,#202d40,#111722);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto}h1{margin:0;font-size:clamp(28px,5vw,44px);letter-spacing:.3px}header p{color:var(--muted);margin:8px 0 0}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin-top:20px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:9px;cursor:pointer}.tab.active,.tab:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:24px 20px 50px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.tools input,.tools select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:9px;font:inherit}.tools input{flex:1;min-width:210px}
+.note{background:#2b271d;border:1px solid #66512d;color:#f1d9a8;padding:12px 14px;border-radius:10px;margin:0 0 18px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}
+.card h2{font-size:18px;margin:0 0 4px}.level{color:var(--accent);font-size:13px;font-weight:700}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.stat{background:var(--panel2);padding:9px;border-radius:8px}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}.stat b{font-size:15px}
+.card p{margin:7px 0;color:#c6d0dc;font-size:13px}.card p strong{color:var(--text)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 8px;color:var(--muted);font-size:11px;margin-top:7px}
+.empty{padding:35px;text-align:center;color:var(--muted);display:none}
+footer{border-top:1px solid var(--line);padding:20px;color:var(--muted);font-size:12px}
+a{color:var(--accent)}
+@media(max-width:520px){header{padding-top:25px}.tools{display:grid}.tools input,.tools select{width:100%}}
+
+/* Rucoy Wiki SSZ · fichas ampliadas */
+:root{--gold2:#f5d58e;--red:#d97979;--blue:#82b9e8}
+nav{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));}
+.tab{font:inherit;font-weight:650;min-height:42px;transition:border-color .15s,background .15s}
+.tab.active{background:#352b1b;box-shadow:inset 0 0 0 1px #a77b35}
+.legend{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0 0 16px;color:var(--muted);font-size:12px}
+.state{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:10px;font-weight:800;letter-spacing:.45px;white-space:nowrap}
+.state.confirmed{color:#9be0b6;border-color:#397450;background:#1a3528}
+.state.community{color:#f1d08b;border-color:#80622d;background:#332b1b}
+.state.pending{color:#f0a4a4;border-color:#7b4141;background:#382222}
+.tools select,.all-button{min-height:44px}
+.all-button{border:1px solid var(--accent);background:#352b1b;color:var(--gold2);border-radius:9px;padding:10px 13px;font:inherit;font-weight:700;cursor:pointer}
+.all-button:hover{background:#49391e}
+.category-counts{line-height:1.8}
+.card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.card-head{display:flex;gap:12px;align-items:center;padding:15px 16px 12px}
+.pixel-icon{width:48px;height:48px;flex:0 0 48px;border:1px solid #66512d;border-radius:10px;background:linear-gradient(145deg,#3a3020,#1e2632);display:grid;place-items:center;font-size:27px;image-rendering:pixelated}
+.card-title{min-width:0;flex:1}
+.card h2{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.card .level{margin-top:5px}
+.card-body{padding:0 16px 15px}
+.stats{margin:9px 0 11px}
+.stat{min-width:0}
+.stat b{display:block;line-height:1.35;overflow-wrap:anywhere;font-size:13px}
+.stat small{font-size:10px}
+.card p{line-height:1.45;overflow-wrap:anywhere}
+.card details{border-top:1px solid var(--line);padding:10px 16px 13px;background:#151d29}
+.card summary{color:var(--gold2);cursor:pointer;font-weight:700;font-size:13px}
+.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.detail{background:#202b3a;border:1px solid #303e52;border-radius:8px;padding:9px;min-width:0}
+.detail small{display:block;color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.35px;margin-bottom:3px}
+.detail div{font-size:12px;overflow-wrap:anywhere;white-space:pre-line}
+.detail.wide{grid-column:1/-1}
+.source-link{font-size:12px;display:inline-block;margin-top:8px;color:var(--gold2)}
+.note-line{color:#e5c58b!important;background:#2c271e;border-left:2px solid #9c783e;padding:7px 9px;border-radius:0 6px 6px 0}
+.boss-card .stats{grid-template-columns:1fr 1fr}
+.boss-card .boss-drops{color:#f3d69c;font-size:13px}
+footer .sources{margin-top:10px;display:flex;gap:8px 16px;flex-wrap:wrap}
+footer a{color:var(--gold2)}
+@media(max-width:520px){nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tab{padding:9px 7px;font-size:13px}.tools{display:grid;grid-template-columns:1fr}.tools input,.tools select,.all-button{width:100%}.details-grid{grid-template-columns:1fr}.detail.wide{grid-column:auto}.card-head{padding:13px}.pixel-icon{width:44px;height:44px;flex-basis:44px}}
+
+
+/* Corrección de títulos: evitar que los nombres se partan carácter por carácter */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card-head{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px;row-gap:8px;align-items:center}
+.card-title{min-width:0;width:100%;flex:none}
+.card h2{overflow-wrap:break-word;word-break:normal;hyphens:none;white-space:normal;line-height:1.3}
+.card .level{overflow-wrap:break-word;word-break:normal}
+.card-head .state{grid-column:2;justify-self:start;white-space:normal;max-width:100%;line-height:1.25;text-align:left}
+.stat b,.card p,.detail div{overflow-wrap:break-word;word-break:normal}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card-head{grid-template-columns:44px minmax(0,1fr)}.card-head .state{grid-column:2}}
+
+
+
+/* v6 · presentación de precios por lote y fichas de armas Training */
+.card-title{min-width:0;overflow:visible}
+.card h2{overflow-wrap:normal;word-break:normal;hyphens:none}
+.potion-prices{margin:12px 0 2px;padding:11px 12px;border:1px solid #66512d;border-radius:9px;background:linear-gradient(135deg,#302819,#202938);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.potion-prices strong{display:block;color:var(--gold2);font-size:11px;text-transform:uppercase;letter-spacing:.35px;margin-top:4px}
+.potion-prices div{color:var(--text);font-weight:700}
+.potion-prices small{display:block;color:var(--muted);margin-top:7px;font-size:10px}
+@media(max-width:600px){.card-head{gap:9px;padding:13px}.pixel-icon{width:42px;height:42px;flex-basis:42px}.state{font-size:9px;padding:3px 6px}.card h2{font-size:16px}}
+
+
+
+/* v7 · Reward Chest */
+.reward-chest-panel{margin:16px 0 20px;border:1px solid #71582e;border-radius:12px;background:linear-gradient(145deg,#1d2431,#171b25);padding:14px;color:var(--text)}
+.reward-chest-panel>summary{cursor:pointer;color:var(--gold2);font-weight:800;font-size:15px}
+.reward-note{color:var(--muted);font-size:12px;line-height:1.5}
+.reward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.reward-slot{min-width:0;padding:12px;border:1px solid #4a402e;border-radius:9px;background:#111722}
+.reward-slot h3{margin:0 0 10px;color:var(--gold2);font-size:13px}
+.reward-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.reward-columns>div{min-width:0;font-size:12px}
+.reward-columns b{color:#e6d4a8}
+.reward-columns ul{padding-left:17px;margin:5px 0;line-height:1.7}
+@media(max-width:620px){.reward-grid{grid-template-columns:1fr}.reward-chest-panel{padding:11px}.reward-slot{padding:10px}}
+
+.state.official{color:#9cc9f0;border-color:#3b6288;background:#1a2c3f}
+.info-list{padding-left:17px;margin:6px 0;line-height:1.75;font-size:12px}
+.info-list li{margin-bottom:4px}
+.reward-chest-panel+.reward-chest-panel{margin-top:-8px}
+
+/* v2.5 · Renovación visual: tema nocturno, jerarquía, cards y sprites */
+:root{
+  --bg:#0b1220;--panel:#121e31;--panel2:#1b2b43;--text:#edf5ff;--muted:#a7b8cf;
+  --accent:#f0bd62;--gold2:#ffe0a0;--line:#2d4260;--green:#78d8ad;
+  --blue:#7ac8f5;--red:#ff9b9b;
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(52,116,170,.22),transparent 38rem),
+    radial-gradient(ellipse at 92% 20%,rgba(116,78,164,.16),transparent 34rem),
+    linear-gradient(180deg,#0b1220 0%,#0d1727 48%,#0a1220 100%);
+  color:var(--text);font-size:15px;line-height:1.55;
+}
+.wrap{max-width:1320px}
+header{
+  position:relative;overflow:hidden;padding:34px 22px 22px;
+  background:linear-gradient(120deg,rgba(18,39,64,.98),rgba(23,28,53,.96) 55%,rgba(43,33,62,.94));
+  border-bottom:1px solid rgba(122,200,245,.28);
+  box-shadow:0 18px 55px rgba(0,0,0,.28);
+}
+header:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(rgba(255,255,255,.25) .65px,transparent .65px);background-size:18px 18px;mask-image:linear-gradient(90deg,black,transparent 72%)}
+header>.wrap{position:relative;z-index:1}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.8px;font-weight:850;text-shadow:0 3px 20px rgba(0,0,0,.35)}
+header p{font-size:14px;color:#c0d0e4;margin:6px 0 18px}
+.sprite-banner{
+  position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  min-height:142px;margin:14px 0 20px;padding:18px 20px;overflow:hidden;border-radius:18px;
+  border:1px solid rgba(179,207,239,.28);text-decoration:none;color:white;
+  background-image:linear-gradient(90deg,rgba(9,17,30,.94) 0%,rgba(9,17,30,.76) 42%,rgba(9,17,30,.18) 100%),url('https://www.rucoykingdom.com/img/items/items.png');
+  background-size:cover,cover;background-position:center,center 51%;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.035),0 12px 30px rgba(0,0,0,.24);
+  transition:transform .2s,border-color .2s,filter .2s;
+}
+.sprite-banner:hover{transform:translateY(-2px);border-color:rgba(240,189,98,.72);filter:saturate(1.12)}
+.sprite-banner-copy{display:flex;flex-direction:column;gap:4px;max-width:600px;text-shadow:0 2px 12px #000}
+.sprite-banner-copy b{font-size:clamp(18px,2.5vw,25px);letter-spacing:.1px}
+.sprite-banner-copy small{font-size:12px;color:#dbe8f7;font-weight:650}
+.sprite-banner-hint{flex:none;padding:8px 12px;border:1px solid rgba(255,224,160,.5);border-radius:999px;background:rgba(12,22,37,.76);color:#ffe0a0;font-size:11px;font-weight:800;backdrop-filter:blur(8px)}
+nav{grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px;margin-top:15px}
+.tab{min-height:43px;border-radius:12px;border-color:#38506e;background:linear-gradient(145deg,rgba(28,47,72,.94),rgba(17,30,49,.96));color:#dce9f8;font-size:13px;font-weight:750;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.tab:hover,.tab.active{border-color:var(--accent);color:#ffe3ab;background:linear-gradient(145deg,#3d3428,#202d40);box-shadow:inset 0 0 0 1px rgba(240,189,98,.22),0 5px 15px rgba(0,0,0,.18)}
+main{padding:26px 22px 58px}
+.note{color:#d9eafa;background:linear-gradient(120deg,rgba(23,55,82,.92),rgba(27,43,67,.92));border:1px solid #345b7b;border-left:4px solid #77c8ee;border-radius:14px;padding:14px 17px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.legend{padding:12px 14px;border:1px solid rgba(87,116,151,.34);border-radius:14px;background:rgba(17,30,49,.72);gap:8px 10px}
+.state{letter-spacing:.25px;font-size:10px;padding:5px 9px;box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.state.confirmed{color:#a7f0ca;border-color:#35785e;background:rgba(22,67,53,.72)}
+.state.community{color:#ffe0a0;border-color:#8a6934;background:rgba(73,55,28,.7)}
+.state.pending{color:#ffb5b5;border-color:#824b58;background:rgba(74,35,47,.72)}
+.state.official{color:#b5dcff;border-color:#416f9e;background:rgba(27,58,88,.78)}
+.tools{
+  position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 12px;padding:13px;
+  border:1px solid rgba(80,111,150,.42);border-radius:16px;background:rgba(17,30,49,.88);
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+.tools input,.tools select{min-height:46px;background:#0d1a2c;color:var(--text);border:1px solid #354f70;border-radius:11px;padding:11px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.tools input{flex:1;min-width:230px}
+.tools input:focus,.tools select:focus{border-color:#75c6ef;box-shadow:0 0 0 3px rgba(117,198,239,.13)}
+.tools input::placeholder{color:#839ab6}
+.tools select{min-width:185px}
+.all-button{min-height:46px;border-radius:11px;border-color:#a77b35;background:linear-gradient(135deg,#4b3820,#2b2930);color:#ffe1a5;padding:10px 15px}
+.all-button:hover{background:linear-gradient(135deg,#634821,#353043)}
+.meta{color:#aebfd4;font-size:12px}
+.category-counts{padding:7px 10px;border-radius:10px;background:rgba(17,30,49,.52);border:1px solid rgba(80,111,150,.25)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:17px}
+.card{
+  position:relative;border:1px solid #2e4564;border-radius:17px;
+  background:linear-gradient(155deg,rgba(22,37,59,.98),rgba(15,27,45,.98));
+  box-shadow:0 9px 24px rgba(0,0,0,.17);transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.card:hover{transform:translateY(-3px);border-color:#5a82a9;box-shadow:0 15px 34px rgba(0,0,0,.28)}
+.card-head{padding:16px 17px 13px;grid-template-columns:52px minmax(0,1fr);column-gap:13px;background:linear-gradient(110deg,rgba(46,76,111,.17),transparent 70%)}
+.pixel-icon{
+  width:52px;height:52px;flex-basis:52px;border:1px solid #547394;border-radius:14px;
+  background:linear-gradient(145deg,#243c5a,#17283f);box-shadow:inset 0 1px rgba(255,255,255,.09),0 5px 13px rgba(0,0,0,.18);
+  font-size:28px;image-rendering:pixelated;
+}
+.card h2{font-size:17px;letter-spacing:.05px;color:#f5f8fc}
+.card .level{font-size:11px;color:#f2c875;font-weight:800;letter-spacing:.1px}
+.card-head .state{justify-self:start;margin-top:1px}
+.card-body{padding:0 17px 16px}
+.stats{gap:9px;margin:11px 0 13px}
+.stat{border:1px solid rgba(92,121,157,.28);border-radius:11px;background:linear-gradient(145deg,rgba(34,55,81,.92),rgba(24,42,65,.92));padding:10px}
+.stat small{color:#9fb2ca;font-size:9px;letter-spacing:.6px}
+.stat b{font-size:13px;color:#ecf4ff}
+.card p{color:#bfcee0;font-size:12px;line-height:1.5}
+.card p strong{color:#f4dcad}
+.card details{border-top:1px solid rgba(78,108,145,.38);background:rgba(9,18,32,.62);padding:11px 16px 14px}
+.card summary{color:#f6d797;font-size:12px;letter-spacing:.1px}
+.details-grid{gap:8px;margin-top:13px}
+.detail{border:1px solid rgba(79,108,144,.32);background:#16283e;border-radius:10px;padding:10px}
+.detail small{color:#9eb1ca}
+.detail div{color:#e1ebf8;font-size:12px}
+.source-link{color:#8ed5ff;font-size:11px}
+.note-line{background:#302a20;border-left-color:#e4b35c;color:#f4d9a4!important}
+.potion-prices{background:linear-gradient(135deg,#3c3020,#202e42);border-color:#8a6937;border-radius:12px}
+.reward-chest-panel{border:1px solid #3a5677;border-radius:16px;background:linear-gradient(145deg,#172942,#121e31);box-shadow:0 8px 22px rgba(0,0,0,.13);padding:16px}
+.reward-chest-panel>summary{color:#ffe0a0;font-size:14px}
+.reward-slot{border-color:#334b6a;border-radius:12px;background:rgba(11,22,38,.86)}
+.reward-slot h3{color:#a9dcfb}
+footer{background:rgba(8,15,27,.84);border-top:1px solid #2c4564;padding:24px 22px;color:#a9bbd1}
+footer strong{color:#f4d28e;font-size:14px}
+footer .sources{gap:8px 17px}
+footer a{color:#91d5ff;text-decoration:none}
+footer a:hover{text-decoration:underline;color:#c9ecff}
+.empty{border:1px dashed #47617f;border-radius:16px;background:rgba(17,30,49,.6);margin-top:16px}
+@media(max-width:700px){
+  header{padding:25px 14px 17px}.sprite-banner{min-height:120px;padding:14px;align-items:flex-start;flex-direction:column;justify-content:flex-end;background-position:center,center 47%}.sprite-banner-hint{font-size:10px}
+  main{padding:19px 14px 42px}.tools{padding:10px;display:grid;grid-template-columns:1fr}.tools input,.tools select,.all-button{width:100%;min-width:0}
+  .grid{grid-template-columns:1fr;gap:13px}.card-head{padding:14px;grid-template-columns:46px minmax(0,1fr)}.pixel-icon{width:46px;height:46px;flex-basis:46px}.card-body{padding:0 14px 14px}
+  nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Rucoy Wiki <span style="color:var(--accent)">SSZ</span></h1>
+<p>Base de datos comunitaria de objetos · Español</p>
+<a class="sprite-banner" href="https://www.rucoykingdom.com/img/items/items.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir la lámina completa de sprites de objetos de Rucoy Kingdom">
+  <span class="sprite-banner-copy"><b>Objetos de Rucoy Online</b><small>Armas · armaduras · pociones · accesorios · consumibles</small></span>
+  <span class="sprite-banner-hint">Ver lámina de sprites ↗</span>
+</a>
+<nav id="tabs">
+<button class="tab" data-cat="Espadas">⚔️ Espadas</button>
+<button class="tab" data-cat="Arcos">🏹 Arcos</button>
+<button class="tab" data-cat="Varitas">🪄 Varitas</button>
+<button class="tab" data-cat="Armaduras">🛡️ Armaduras</button>
+<button class="tab" data-cat="Escudos">🔰 Escudos</button>
+<button class="tab" data-cat="Botas">🥾 Botas</button>
+<button class="tab" data-cat="Cascos">⛑️ Cascos</button>
+<button class="tab" data-cat="Pantalones">👖 Pantalones</button>
+<button class="tab" data-cat="Cinturones">🟡 Cinturones</button>
+<button class="tab" data-cat="Guantes">🧤 Guantes</button>
+<button class="tab" data-cat="Pociones">🧪 Pociones</button>
+<button class="tab" data-cat="Mochilas">🎒 Mochilas</button>
+<button class="tab" data-cat="Jefes">👑 Jefes</button>
+<button class="tab" data-cat="Anillos">💍 Anillos</button>
+<button class="tab" data-cat="Pendientes">📿 Pendientes</button>
+</nav>
+</div></header>
+<main class="wrap">
+<div class="note"><strong>Antes de empezar:</strong> acá están los objetos de Rucoy Online con su dato de NPC. Los precios son de los mercaderes, no de intercambio entre jugadores. Si algo dice PENDIENTE, todavía falta confirmarlo.</div>
+<div class="legend" aria-label="Estados de verificación">
+  <span class="state confirmed">CONFIRMADO</span><span>Comprobado dentro del juego</span>
+  <span class="state community">FUENTE COMUNITARIA</span><span>Publicado por una wiki o base comunitaria</span>
+  <span class="state pending">PENDIENTE</span><span>Dato faltante, contradictorio o sin verificar</span>
+  <span class="state confirmed">EN EL JUEGO</span><span>Visto en capturas del juego</span>
+  <span class="state official">OFICIAL</span><span>Sale de las noticias de rucoyonline.com/news</span>
+  <span class="state community">TIENDAS</span><span>Novedades de Google Play y App Store</span>
+</div>
+<div class="tools">
+  <input id="search" type="search" placeholder="Buscar objeto, monstruo, atributo, nivel o fuente…" aria-label="Buscar en la wiki">
+  <select id="statusFilter" aria-label="Filtrar por estado"><option value="all">Todos los estados</option><option value="CONFIRMADO">Confirmado</option><option value="FUENTE COMUNITARIA">Fuente comunitaria</option><option value="PENDIENTE">Pendiente</option></select>
+  <button id="showAll" class="all-button" type="button">Mostrar las 15 categorías</button>
+</div>
+<p class="meta" id="count"></p>
+<p class="meta category-counts" id="categoryCounts"></p>
+<details class="reward-chest-panel">
+  <summary>Reward Chest · recompensas y probabilidades observadas</summary>
+  <p class="reward-note">Premios que muestra cada slot del cofre, con su probabilidad. Son recompensas, no precios.</p>
+  <div class="reward-grid">
+    <section class="reward-slot"><h3>Slot #1 · gemas y pergaminos</h3><div class="reward-columns">
+      <div><b>Gema verde</b><ul><li>3 · 30%</li><li>7 · 20%</li><li>10 · 10%</li><li>25 · 5%</li></ul></div>
+      <div><b>Gema verde / pergaminos</b><ul><li>50 gemas · 1%</li><li>Pergamino con borde verde · 20%</li><li>Pergamino con borde azul · 10%</li><li>Pergamino con borde violeta · 4%</li></ul></div>
+    </div></section>
+    <section class="reward-slot"><h3>Slot #2 · gemas</h3><div class="reward-columns">
+      <div><b>Gema violeta</b><ul><li>5 · 27%</li><li>10 · 15%</li><li>20 · 7%</li><li>50 · 1%</li></ul></div>
+      <div><b>Gema dorada</b><ul><li>5 · 27%</li><li>10 · 15%</li><li>20 · 7%</li><li>50 · 1%</li></ul></div>
+    </div></section>
+    <section class="reward-slot"><h3>Slot #3 · pociones rojas y azules</h3><div class="reward-columns">
+      <div><b>Poción roja</b><ul><li>50 · 25%</li><li>100 · 15%</li><li>150 · 5%</li><li>200 · 5%</li></ul></div>
+      <div><b>Poción azul</b><ul><li>50 · 25%</li><li>100 · 15%</li><li>150 · 5%</li><li>200 · 5%</li></ul></div>
+    </div></section>
+    <section class="reward-slot"><h3>Slot #4 · pociones rojas y azules · solo Gold Supporters</h3><div class="reward-columns">
+      <div><b>Poción roja</b><ul><li>50 · 25%</li><li>100 · 15%</li><li>150 · 5%</li><li>200 · 5%</li></ul></div>
+      <div><b>Poción azul</b><ul><li>50 · 25%</li><li>100 · 15%</li><li>150 · 5%</li><li>200 · 5%</li></ul></div>
+    </div></section>
+  </div>
+  <p class="reward-note">Todavía no están confirmados los nombres exactos de las gemas y los pergaminos, ni qué poción es cada icono. Se muestran las cantidades y los colores tal como se ven en el juego.</p>
+  <span class="state confirmed">EN EL JUEGO</span>
+</details>
+<details class="reward-chest-panel" id="info-mercaderes">
+  <summary>Mercaderes · Supplies Merchant y Supporter Merchant</summary>
+  <p class="reward-note">Qué vende cada uno. Cuando un precio es de un paquete, se aclara cuántas unidades trae.</p>
+  <div class="reward-grid">
+    <section class="reward-slot"><h3>Supplies Merchant (oro)</h3><ul class="info-list">
+      <li><span class="state confirmed">EN EL JUEGO</span> Vende pociones de vida (rojas) y de maná (azules) en paquetes de 1, 10, 50, 100 y 200. Hay dos listas con tres tipos de frasco cada una: frasco chico, frasco grande y estrella blanca en una; frasco grande, estrella blanca y estrella dorada en la otra.</li>
+      <li><span class="state confirmed">EN EL JUEGO</span> La estrella dorada es la Ultimate. Lo más probable es que el frasco grande sea la Greater y la estrella blanca la Super, pero falta confirmarlo. Los precios de las pociones comunes están en la pestaña Pociones.</li>
+      <li><span class="state confirmed">EN EL JUEGO</span> Ultimate Mana Potion (nivel 250): el paquete de 200 cuesta 130.000 de oro. Es el precio del paquete, no de una sola poción. Los otros tamaños todavía no tienen precio: <span class="state pending">PENDIENTE</span></li>
+      <li><span class="state confirmed">EN EL JUEGO</span> Flechas en paquetes de 25, 50, 100, 250 y 500. Precio: <span class="state pending">PENDIENTE</span></li>
+      <li><span class="state confirmed">EN EL JUEGO</span> Al final de cada lista hay dos pergaminos de color liso (beige y violeta en una, verde y violeta en la otra). Nombre y precio: <span class="state pending">PENDIENTE</span></li>
+      <li><span class="state official">OFICIAL</span> También vende el dummy de entrenamiento personal (act. 1.23). Precio: <span class="state pending">PENDIENTE</span></li>
+    </ul></section>
+    <section class="reward-slot"><h3>Supporter Merchant (solo diamantes)</h3><ul class="info-list">
+      <li><span class="state official">OFICIAL</span> Desde la act. 1.26 vende solo por diamantes. Los demás mercaderes dejaron de vender por diamantes.</li>
+      <li><span class="state community">COMUNIDAD</span> Ultimate Mana Potion: paquete de 200 por 7 diamantes.</li>
+      <li><span class="state community">COMUNIDAD</span> Tiene pergaminos de colores, cráneos, dummies, armas doradas, anillos, accesorios y mochilas. Nombres, funciones y precios: <span class="state pending">PENDIENTE</span></li>
+    </ul></section>
+  </div>
+  <p class="reward-note"><span class="state official">OFICIAL</span> Pergaminos y objetos con nombre oficial (todavía no se sabe quién los vende ni a qué precio): <b>Town Scroll</b> (antes Teleport Scroll) · <b>Return Scroll</b> (1.19; lleva al último lugar donde se usó un Town Scroll) · <b>Destination Scroll</b> (1.20; teletransporta al destino que elijas) · <b>Tracker Scroll</b> (1.22; una flecha señala a otro personaje del mismo servidor: blanca si está en tu piso, amarilla si está arriba y azul si está abajo) · <b>Death Charm</b> (1.19; evita perder experiencia si te mata un monstruo; se gasta al morir, y no se gasta si te mata un jugador o un jefe). Todavía no se sabe qué pergamino es cada color.</p>
+</details>
+<details class="reward-chest-panel" id="info-dummies">
+  <summary>Dummies de entrenamiento · Melee / Distance / Magic</summary>
+  <p class="reward-note"><span class="state official">OFICIAL</span> Act. 1.23: hay dummies en los dos pueblos y también un dummy personal en el Supplies Merchant. Entrenando offline se ganan 600 puntos de experiencia en una skill de ataque más 600 en defensa por hora. Con dummies personales se pueden entrenar varias skills de ataque a la vez, y la experiencia se reparte entre ellas. No gasta stamina, flechas ni maná, pero sí tiempo de entrenamiento offline: 3 segundos por cada segundo que se ataca a monstruos, hasta 50 horas gratis (el tiempo comprado con diamantes no tiene tope).</p>
+  <ul class="info-list">
+    <li><span class="state confirmed">EN EL JUEGO</span> <b>Melee:</b> dummy con espada y escudo (marca azul). Nombre en el juego: <span class="state pending">PENDIENTE</span> · Precio: <span class="state pending">PENDIENTE</span></li>
+    <li><span class="state confirmed">EN EL JUEGO</span> <b>Distance:</b> dummy con arco (marca verde). Nombre en el juego: <span class="state pending">PENDIENTE</span> · Precio: <span class="state pending">PENDIENTE</span></li>
+    <li><span class="state confirmed">EN EL JUEGO</span> <b>Magic:</b> dummy con varita y sombrero rojo (marca roja). Nombre en el juego: <span class="state pending">PENDIENTE</span> · Precio: <span class="state pending">PENDIENTE</span></li>
+  </ul>
+  <p class="reward-note">Los tres dummies fijos están junto a los mercaderes. Las noticias oficiales no dan sus nombres ni explican las diferencias, y los dummies del Supporter Merchant todavía no están documentados.</p>
+</details>
+<details class="reward-chest-panel" id="info-specialist">
+  <summary>Specialist · habilidades especiales</summary>
+  <p class="reward-note"><span class="state official">OFICIAL</span> El Specialist enseña una habilidad especial nueva y se puede volver para cambiarla por otra (act. 1.29). Hay tres, una por clase. Precio: <span class="state pending">PENDIENTE</span></p>
+  <p class="reward-note"><span class="state confirmed">EN EL JUEGO</span> En el juego se ven tres iconos: un tajo azul, una bota dorada con ala y un cristal violeta. Por el dibujo, lo más probable es que sean Air Slash (azul), Haste (bota) y Magic Wall (cristal), pero falta confirmarlo: <span class="state pending">PENDIENTE</span></p>
+  <div class="reward-grid">
+    <section class="reward-slot"><h3>Air Slash Special · Knight</h3><ul class="info-list"><li>Le da al knight un ataque a distancia: una onda de aire hacia el objetivo (o el más cercano si no hay uno elegido).</li><li>Hace el mismo daño que el special de espada y usa la skill Melee, no Distance. Alcance como el del archer.</li><li>Cuesta 50 de maná · enfriamiento de 1,5 s.</li></ul></section>
+    <section class="reward-slot"><h3>Haste Special · Archer</h3><ul class="info-list"><li>Sube 50 puntos de velocidad al archer y a sus compañeros por unos segundos.</li><li>La duración depende del ataque del arco, la skill Distance y el nivel base. No se acumula y dura menos en PvP.</li><li>Cuesta 100 de maná · enfriamiento de 2 s.</li></ul></section>
+    <section class="reward-slot"><h3>Magic Wall Special · Mage</h3><ul class="info-list"><li>Pone una pared mágica que ni monstruos ni jugadores en PvP pueden atravesar (los proyectiles sí). No se puede poner sobre un jugador, un monstruo ni otra pared.</li><li>La duración depende del ataque de la varita, la skill Magic y el nivel base. En PvP la pared es más chica y dura menos, y desaparece si el mago se aleja.</li><li>Cuesta 200 de maná · enfriamiento de 3 s.</li></ul></section>
+    <section class="reward-slot"><h3>Double Shield Special · Knight</h3><ul class="info-list"><li>Reemplaza el special de espada cuando hay 2 escudos equipados: los monstruos cercanos pasan a atacar a quien la usa, y suma 2 parrys extra durante 1 s (hasta 4 por segundo).</li><li>Cuesta 50 de maná · enfriamiento de 1 s.</li><li>Las noticias no aclaran si se aprende en el Specialist: <span class="state pending">PENDIENTE</span></li></ul></section>
+  </div>
+  <p class="reward-note">Mecánicas de la misma actualización: <b>Aggro</b> (cuanto más alto, más probable que un monstruo ataque a ese jugador; mínimo 4 knight, 3 archer, 2 mage) · <b>Parry</b> (una vez por segundo se usa el 100% de la defensa, y los golpes siguientes de ese segundo usan el 50%) · <b>Double Shield</b> (un escudo secundario en el slot de la espada: suma un segundo parry por segundo, pero no defensa; con 2 escudos el knight no puede atacar).</p>
+</details>
+<details class="reward-chest-panel" id="info-updates">
+  <summary>Actualizaciones del juego (1.17 a 1.33.7)</summary>
+  <p class="reward-note">Resumen de las que afectan objetos, mercaderes o sistemas. Hasta la 1.30 salen de las noticias oficiales (<span class="state official">OFICIAL</span>). De la 1.31.9 en adelante, de las tiendas de apps (<span class="state community">TIENDAS</span>). Faltan las 1.31.0 a 1.31.8, la 1.32.1 y la 1.32.2: <span class="state pending">PENDIENTE</span></p>
+  <ul class="info-list">
+    <li><span class="state community">TIENDAS</span> <b>1.33.7 · 18/10/2026:</b> decoraciones de Halloween. <b>1.33.6 · 15/10:</b> botón Skip en la intro y arreglos de errores. <b>1.33.5:</b> video de intro (se vuelve a ver con /intro) y mejoras de seguridad. <b>1.33.4 · 17/9:</b> outfits nuevos que se compran con Outfit Jewels. <b>1.33.3:</b> arreglos de errores. <b>1.33.2 · septiembre:</b> se amplió la zona de Demons. <b>1.33.1 · 22/7:</b> arreglos de errores.</li>
+    <li><span class="state community">TIENDAS</span> <b>1.33.0 · 1/7/2026:</b> grimoires. Suben la skill Magic y reemplazan el daño extra que tenían los mages.</li>
+    <li><span class="state community">TIENDAS</span> <b>1.32.4 · 17/6:</b> arreglos y seguridad. <b>1.32.3 · 30/3:</b> decoraciones de Pascua. <b>1.32.0 · 19/3/2026:</b> Potion Bags (las pociones nuevas van primero a la bolsa y se gastan antes las de la mochila); quivers y mochilas ahora piden nivel.</li>
+    <li><span class="state community">TIENDAS</span> <b>1.31.10 · 17/12/2025:</b> Korvak Hat para mages y objetos nuevos en Evil Santa. <b>1.31.9:</b> decoraciones de Navidad y evento de jefe el 6 y 7 de diciembre.</li>
+    <li><span class="state official">OFICIAL</span> <b>1.30 · 3/9/2024:</b> Session Analytics (estadísticas de la sesión; las secciones PvE, PvP y Team son solo para Gold Supporters) · Gold Supporter · experiencia extra en los sets de Lizard, Gargoyle, Dragon, Minotaur, Frozen, Lava y Demon (solo yelmo, pechera, cinturón, piernas, botas y guantes de rareza rare o mayor, al matar monstruos que dropean el set) · evento de jefe el 14 y 15 de septiembre que presenta el Titan Armor Set · archers y mages tienen la defensa del knight solo mientras hacen power training.</li>
+    <li><span class="state official">OFICIAL</span> <b>1.29 · 18/12/2023:</b> Aggro, Parry, Double Shield y los special Air Slash, Haste y Magic Wall (ver Specialist) · títulos PvP · en PvP no baja la stamina ni se gana experiencia · nivel mínimo para las pociones: Greater 75, Super 150, Ultimate 250 · el Recovery Set gasta más maná.</li>
+    <li><b>1.28 · 16/9/2023:</b> Quivers (las flechas van al carcaj y, si no hay lugar, a la mochila; al atacar se gastan primero las de la mochila).</li>
+    <li><b>1.27 · 9/5/2023:</b> Equipment Presets (hasta 6, los 3 primeros gratis; el cambio tiene 2 s de enfriamiento).</li>
+    <li><b>1.26 · 28/4/2023:</b> los Void rings y necklaces bajan los stats; el Void Belt frena la experiencia de nivel base · aparece el Supporter Merchant (solo diamantes).</li>
+    <li><b>1.25 · 20/3/2023:</b> Online Training Bonus (doble experiencia de skill) · evento de Pascua.</li>
+    <li><b>1.24 · 24/10/2022:</b> Blacksmith (sube el equipo a la siguiente rareza; al principio solo el Golden set) · rareza Mythic.</li>
+    <li><b>1.23 · 8/4/2022:</b> entrenamiento offline y dummies (ver Dummies) · títulos.</li>
+    <li><b>1.22 · 10/1/2021:</b> zona del volcán · Tracker Scroll · Ultimate Health y Mana Potion · enfriamiento de la Greater en 1,25 s y de la Super en 1,65 s · armas Golden Training con ataque 7, 9, 11 y 13 (las sueltan monstruos); las de ataque 4 pasaron a ser Golden Training.</li>
+    <li><b>1.21 · 22/6/2020:</b> trade · stamina · puntos de jefe · los objetos Ultra Rare y Legendary ya no se venden al mercader.</li>
+    <li><b>1.20 · 22/12/2019:</b> habilidades Healer y Recovery · sets Minotaur, Healer y Recovery · Destination Scroll · nuevas armas Training de ataque 4.</li>
+    <li><b>1.19 · 26/10/2019:</b> Return Scroll · Death Charm · Golden Belt · comando /session · el Teleport Scroll pasó a llamarse Town Scroll.</li>
+  </ul>
+</details>
+<details class="reward-chest-panel" id="info-titan">
+  <summary>Titan Set · piezas identificadas y datos pendientes</summary>
+  <p class="reward-note"><span class="state official">OFICIAL</span> La actualización 1.30 anunció que el Titan Armor Set sería incorporado gradualmente, empezando con el evento de jefe del 14 y 15 de septiembre de 2024. La noticia no enumera todas las piezas ni sus estadísticas.</p>
+  <div class="reward-grid">
+    <section class="reward-slot"><h3>Datos comunitarios con ficha individual</h3><ul class="info-list">
+      <li><b>Titan Legs:</b> nivel 650, defensa 58 y +2% Titan XP. Drop atribuido a Drakon the Devourer. Precio NPC no publicado.</li>
+      <li><b>Titan Glove Right:</b> nivel 600, defensa 23 y +1% extra de Titan XP, según Rucoy Kingdom. Drop y precio NPC no publicados.</li>
+    </ul></section>
+    <section class="reward-slot"><h3>Nombres encontrados, estadísticas pendientes</h3><ul class="info-list">
+      <li><b>Titan Glove Left:</b> aparece en el inventario de objetos de Rucoy Kingdom; atributos y precio pendientes.</li>
+      <li><b>Titan Belt:</b> aparece en el inventario de objetos de Rucoy Kingdom; atributos y precio pendientes.</li>
+      <li><b>Titan Boots:</b> aparece en el inventario de objetos de Rucoy Kingdom; atributos y precio pendientes.</li>
+    </ul></section>
+  </div>
+  <p class="reward-note">No se agregan Titan Helmet, Titan Hood, Titan Hat, Titan Armor, Titan Shield, Titan Backpack ni armas Titan como objetos confirmados: no se encontró una ficha fiable que confirme su existencia y estadísticas. Los nombres comunitarios no equivalen a confirmación oficial. Todas las piezas requieren revisión dentro del juego.</p>
+  <p class="reward-note">Fuentes: <a href="https://www.rucoyonline.com/news" target="_blank" rel="noopener noreferrer">noticia oficial 1.30</a> · <a href="https://rucoy-online.fandom.com/wiki/Titan_Legs" target="_blank" rel="noopener noreferrer">Titan Legs (Wikia)</a> · <a href="https://rucoykingdom.com/?!=/items" target="_blank" rel="noopener noreferrer">Rucoy Kingdom · inventario de objetos</a> · <a href="https://rucoykingdom.com/?!=/items/titan_glove_right" target="_blank" rel="noopener noreferrer">Titan Glove Right</a>.</p>
+</details>
+<section class="grid" id="items" aria-live="polite"></section>
+<div class="empty" id="empty">No se encontraron objetos con esos filtros.</div>
+</main>
+<footer><div class="wrap">
+  <strong>Rucoy Wiki SSZ</strong> · Proyecto fan no oficial. Los datos pueden cambiar con las actualizaciones del juego.
+  <div>Versión 2.5 · Diseño visual renovado · 28/11/2026.</div>
+  <div>La cabecera incluye una lámina comunitaria con sprites de objetos. No se asignaron sprites individuales a fichas cuando no se pudo verificar la correspondencia exacta.</div>
+  <div class="sources"><span>Fuentes consultadas:</span><a href="https://www.rucoyonline.com/news" target="_blank" rel="noopener noreferrer">Rucoy Online · News (oficial)</a><a href="https://play.google.com/store/apps/details?id=com.mmo.android&hl=es" target="_blank" rel="noopener noreferrer">Google Play · Novedades</a><a href="https://www.rucoystats.com/items" target="_blank" rel="noopener noreferrer">Rucoy Stats · Items</a><a href="https://www.rucoykingdom.com/?!=/items" target="_blank" rel="noopener noreferrer">Rucoy Kingdom · inventario de objetos y sprites</a><a href="https://rucoy.fandom.com/wiki/Swords" target="_blank" rel="noopener noreferrer">Rucoy Wiki · Swords</a><a href="https://rucoy-online.fandom.com/es/wiki/Espadas" target="_blank" rel="noopener noreferrer">Wikia ES · Espadas</a><a href="https://rucoy-online.fandom.com/es/wiki/Arcos" target="_blank" rel="noopener noreferrer">Wikia ES · Arcos</a><a href="https://rucoy-online.fandom.com/wiki/Bow_List" target="_blank" rel="noopener noreferrer">Wikia · Bow List</a><a href="https://rucoy-online.fandom.com/wiki/Wand_List" target="_blank" rel="noopener noreferrer">Wikia · Wand List</a><a href="https://rucoy.fandom.com/wiki/Wands" target="_blank" rel="noopener noreferrer">Rucoy Wiki · Wands</a><a href="https://rucoy.fandom.com/wiki/Bosses" target="_blank" rel="noopener noreferrer">Rucoy Wiki · Bosses</a></div>
+  <div>Si ves PENDIENTE, es un dato que todavía falta confirmar. Puede haber errores y los datos cambian con las actualizaciones.</div>
+</div></footer>
+<script>
+const data = [
+{cat:"Armaduras",name:"Leather Armor",level:"—",stat:"Defensa: 6",buy:"No",sell:"40",drop:"Goblin Lv. 15",status:"Referencia comunitaria"},
+{cat:"Armaduras",name:"Studded Armor",level:"35",stat:"Defensa: 12",buy:"1.650",sell:"410",drop:"Assassin Lv. 50",status:"Referencia comunitaria"},
+{cat:"Armaduras",name:"Iron Armor",level:"75",stat:"Defensa: 18",buy:"7.200",sell:"1.800",drop:"Skeleton Warrior Lv. 90",status:"Referencia comunitaria"},
+{cat:"Armaduras",name:"Soldier Armor",level:"100",stat:"Defensa: 24",buy:"17.600",sell:"4.400",drop:"Vampire Lv. 110",status:"Referencia comunitaria"},
+{cat:"Armaduras",name:"Steel Armor",level:"125",stat:"Defensa: 30",buy:"No",sell:"12.400",drop:"Drow Fighter Lv. 135",status:"Referencia comunitaria"},
+{cat:"Armaduras",name:"Lizard Armor",level:"175",stat:"Defensa: 36",buy:"No",sell:"52.500",drop:"Lizard Captain Lv. 180",status:"Referencia comunitaria"},
+{cat:"Armaduras",name:"Dragon Armor",level:"275",stat:"Defensa: 42",buy:"No",sell:"150.000*",drop:"Dragon Warden Lv. 280",status:"Venta a verificar"},
+{cat:"Armaduras",name:"Frozen Armor",level:"350",stat:"Defensa: 48",buy:"No",sell:"150.000*",drop:"Yeti Lv. 350",status:"Venta a verificar"},
+{cat:"Armaduras",name:"Golden Armor",level:"350",stat:"Defensa: 50",buy:"No",sell:"320.000",drop:"Demon Lv. 400",status:"Referencia comunitaria"},
+
+{cat:"Cinturones",name:"Leather Belt",level:"—",stat:"Defensa: 2",buy:"No",sell:"30",drop:"Crow Lv. 6 · Cobra Lv. 13",status:"Referencia comunitaria"},
+{cat:"Cinturones",name:"Studded Belt",level:"25",stat:"Defensa: 6",buy:"430",sell:"110",drop:"Mummy Lv. 25",status:"Referencia comunitaria"},
+{cat:"Cinturones",name:"Iron Belt",level:"75",stat:"Defensa: 9",buy:"7.200",sell:"1.800",drop:"Skeleton Archer Lv. 80",status:"Referencia comunitaria"},
+{cat:"Cinturones",name:"Soldier Belt",level:"100",stat:"Defensa: 12",buy:"16.000",sell:"4.000",drop:"Vampire Lv. 100",status:"Referencia comunitaria"},
+{cat:"Cinturones",name:"Steel Belt",level:"125",stat:"Defensa: 15",buy:"No",sell:"11.200",drop:"Drow Mage Lv. 130 · Drow Sorceress Lv. 140",status:"Referencia comunitaria"},
+{cat:"Cinturones",name:"Lizard Belt",level:"175",stat:"Defensa: 18",buy:"No",sell:"50.000",drop:"Lizard Shaman Lv. 170",status:"Referencia comunitaria"},
+{cat:"Cinturones",name:"Dragon Belt",level:"275",stat:"Defensa: 21",buy:"No",sell:"75.000",drop:"Dragon Hatchling Lv. 240 · Dragon Lv. 250 · Dragon Warden Lv. 280",status:"Referencia comunitaria"},
+{cat:"Cinturones",name:"Frozen Belt",level:"325",stat:"Defensa: 24",buy:"No",sell:"100.000",drop:"Ice Elemental Lv. 300",status:"Referencia comunitaria"},
+
+{cat:"Guantes",name:"Leather Gloves Right",level:"—",stat:"Defensa: 2",buy:"No",sell:"5",drop:"Rat Lv. 1–3 · Scorpion Lv. 12",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Leather Gloves Left",level:"—",stat:"Defensa: 2",buy:"No",sell:"10",drop:"Rat Lv. 3 · Worm Lv. 14",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Studded Glove Right",level:"25",stat:"Defensa: 4",buy:"430",sell:"110",drop:"Mummy Lv. 25",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Studded Glove Left",level:"25",stat:"Defensa: 4",buy:"430",sell:"110",drop:"Mummy Lv. 25",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Iron Glove Right",level:"65",stat:"Defensa: 6",buy:"4.800",sell:"1.200",drop:"Skeleton Lv. 75",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Iron Glove Left",level:"65",stat:"Defensa: 6",buy:"4.800",sell:"1.200",drop:"Zombie Lv. 65",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Soldier Glove Right",level:"100",stat:"Defensa: 8",buy:"16.000",sell:"4.000",drop:"Vampire Lv. 100",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Soldier Glove Left",level:"100",stat:"Defensa: 8",buy:"16.000",sell:"4.000",drop:"Vampire Lv. 100",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Steel Glove Right",level:"120",stat:"Defensa: 10",buy:"No",sell:"11.200",drop:"Drow Mage Lv. 130",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Steel Glove Left",level:"120",stat:"Defensa: 10",buy:"No",sell:"9.600",drop:"Drow Assassin Lv. 120",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Lizard Glove Right",level:"150",stat:"Defensa: 12",buy:"No",sell:"47.500",drop:"Lizard Archer Lv. 160 · Lizard Warrior Lv. 150",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Lizard Glove Left",level:"150",stat:"Defensa: 12",buy:"No",sell:"45.000",drop:"Lizard Archer Lv. 160 · Lizard Warrior Lv. 150",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Dragon Glove Right",level:"250",stat:"Defensa: 14",buy:"No",sell:"47.500",drop:"Dragon Lv. 250 · Dragon Warden Lv. 280",status:"Referencia comunitaria"},
+{cat:"Guantes",name:"Dragon Glove Left",level:"250",stat:"Defensa: 14",buy:"No",sell:"70.000",drop:"Dragon Hatchling Lv. 240 · Dragon Warden Lv. 280",status:"Referencia comunitaria"},
+
+{cat:"Anillos",name:"Ring",level:"15",stat:"Defensa: +1",buy:"No",sell:"200",drop:"Goblin Lv. 15 · Pharaoh Lv. 35",status:"Referencia comunitaria"},
+{cat:"Anillos",name:"Life Ring",level:"20",stat:"Regeneración de vida: +1",buy:"No",sell:"N/D",drop:"Kamon the Cursed",status:"Precio no disponible"},
+{cat:"Anillos",name:"Soul Ring",level:"20",stat:"Regeneración de maná: +1",buy:"No",sell:"N/D",drop:"Kamon the Cursed",status:"Precio no disponible"},
+{cat:"Anillos",name:"Reinforced Ring",level:"30",stat:"Defensa: +2",buy:"No",sell:"650",drop:"Assassin Lv. 45",status:"Referencia comunitaria"},
+{cat:"Anillos",name:"Defense Ring",level:"—",stat:"Defensa: +5 / +10",buy:"No",sell:"2.500",drop:"Vampire King · Haunted Willow · General Krinok",status:"Variantes"},
+{cat:"Anillos",name:"Magic Ring",level:"—",stat:"Magic: +5 / +10",buy:"No",sell:"2.500",drop:"Vampire King · Haunted Willow · General Krinok",status:"Variantes"},
+{cat:"Anillos",name:"Melee Ring",level:"—",stat:"Melee: +5 / +10",buy:"No",sell:"2.500",drop:"Vampire King · Haunted Willow",status:"Variantes"},
+{cat:"Anillos",name:"Distance Ring",level:"—",stat:"Distance: +5 / +10",buy:"No",sell:"2.500",drop:"Vampire King · Haunted Willow · General Krinok",status:"Variantes"},
+{cat:"Anillos",name:"Spiked Ring",level:"45",stat:"Armadura: +1 · Crítico: 2,5% · Daño crítico: 2,5%",buy:"No",sell:"N/D",drop:"Evil Santa",status:"Precio no disponible"},
+{cat:"Botas",name:"Leather Boots",level:"—",stat:"Defensa: 3",buy:"No",sell:"10",drop:"Rat Lv. 1 · Rat Lv. 3",status:"Fuente comunitaria"},
+{cat:"Botas",name:"Studded Boots",level:"25",stat:"Defensa: 6",buy:"690",sell:"170",drop:"Pharaoh Lv. 35",status:"Fuente comunitaria"},
+{cat:"Botas",name:"Iron Boots",level:"75",stat:"Defensa: 9",buy:"6.400",sell:"1.600",drop:"Skeleton Lv. 75",status:"Fuente comunitaria"},
+{cat:"Botas",name:"Soldier Boots",level:"100",stat:"Defensa: 12",buy:"16.000",sell:"4.000",drop:"Vampire Lv. 100",status:"Fuente comunitaria"},
+{cat:"Botas",name:"Steel Boots",level:"120",stat:"Defensa: 15",buy:"No",sell:"9.600",drop:"Drow Assassin Lv. 120",status:"Fuente comunitaria"},
+{cat:"Botas",name:"Lizard Boots",level:"175",stat:"Defensa: 18",buy:"No",sell:"45.000",drop:"Lizard Warrior Lv. 150",status:"Fuente comunitaria"},
+{cat:"Botas",name:"Dragon Boots",level:"250",stat:"Defensa: 21",buy:"No",sell:"85.000",drop:"Dragon Hatchling Lv. 240 · Dragon Lv. 250 · Dragon Warden Lv. 280",status:"Fuente comunitaria"},
+{cat:"Botas",name:"Frozen Boots",level:"325",stat:"Defensa: 24",buy:"No",sell:"N/D",drop:"Ice Dragon Lv. 320",status:"Precio pendiente"},
+{cat:"Botas",name:"Swift Boots",level:"30",stat:"Velocidad: +11 (atributo indicado por la wiki)",buy:"No",sell:"N/D",drop:"Slime Lord · Santa Claus/Evil Santa (según fuente)",status:"Drop y atributo por confirmar"},
+
+{cat:"Cascos",name:"Leather Helmet",level:"—",stat:"Defensa: 2",buy:"No",sell:"35",drop:"Wolf Lv. 9 · Cobra Lv. 13",status:"Fuente comunitaria"},
+{cat:"Cascos",name:"Studded Helmet",level:"25",stat:"Defensa: 8",buy:"690",sell:"170",drop:"Pharaoh Lv. 35",status:"Fuente comunitaria"},
+{cat:"Cascos",name:"Iron Helmet",level:"65",stat:"Defensa: 12",buy:"4.800",sell:"1.200",drop:"Zombie Lv. 65",status:"Fuente comunitaria"},
+{cat:"Cascos",name:"Soldier Helmet",level:"100",stat:"Defensa: 16",buy:"17.600",sell:"4.400",drop:"Vampire Lv. 100 · Red Vampire Lv. 110",status:"Fuente comunitaria"},
+{cat:"Cascos",name:"Steel Helmet",level:"125",stat:"Defensa: 20",buy:"No",sell:"12.400",drop:"Drow Fighter Lv. 135",status:"Fuente comunitaria"},
+{cat:"Cascos",name:"Lizard Helmet",level:"160",stat:"Defensa: 24",buy:"No",sell:"55.000",drop:"Lizard Captain Lv. 180",status:"Fuente comunitaria"},
+{cat:"Cascos",name:"Dragon Helmet",level:"260",stat:"Defensa: 28",buy:"No",sell:"80.000",drop:"Dragon Lv. 250 · Dragon Warden Lv. 280",status:"Fuente comunitaria"},
+{cat:"Cascos",name:"Frozen Helmet",level:"350",stat:"Defensa: 32",buy:"No",sell:"N/D",drop:"No indicado",status:"Datos incompletos"},
+{cat:"Cascos",name:"Golden Helmet",level:"400",stat:"Defensa: 34",buy:"No",sell:"320.000",drop:"No indicado",status:"Drop pendiente de verificar"},
+
+{cat:"Pantalones",name:"Leather Legs",level:"—",stat:"Defensa: 4",buy:"No",sell:"40",drop:"Goblin Lv. 15",status:"Fuente comunitaria"},
+{cat:"Pantalones",name:"Studded Legs",level:"25",stat:"Defensa: 10",buy:"1.230",sell:"310",drop:"Assassin Lv. 45",status:"Fuente comunitaria"},
+{cat:"Pantalones",name:"Iron Legs",level:"75",stat:"Defensa: 15",buy:"7.200",sell:"1.800",drop:"Skeleton Lv. 75 · Skeleton Warrior Lv. 90",status:"Fuente comunitaria"},
+{cat:"Pantalones",name:"Soldier Legs",level:"100",stat:"Defensa: 20",buy:"17.600",sell:"4.400",drop:"Red Vampire Lv. 110",status:"Fuente comunitaria"},
+{cat:"Pantalones",name:"Steel Legs",level:"125",stat:"Defensa: 25",buy:"No",sell:"13.600",drop:"Drow Sorceress Lv. 140",status:"Fuente comunitaria"},
+{cat:"Pantalones",name:"Lizard Legs",level:"175",stat:"Defensa: 30",buy:"No",sell:"50.000",drop:"Lizard Shaman Lv. 170",status:"Fuente comunitaria"},
+{cat:"Pantalones",name:"Dragon Legs",level:"275",stat:"Defensa: 35",buy:"No",sell:"50.000",drop:"Dragon Lv. 250 · Dragon Warden Lv. 280",status:"Fuente comunitaria"},
+{cat:"Pantalones",name:"Frozen Legs",level:"350",stat:"Defensa: 40",buy:"No",sell:"N/D",drop:"No indicado",status:"Datos incompletos"},
+{cat:"Pantalones",name:"Golden Legs",level:"—",stat:"Defensa: 45",buy:"No",sell:"N/D",drop:"Demon Lv. 450",status:"Nivel y precio pendientes"},
+{cat:"Pantalones",name:"Titan Legs",level:"—",stat:"Defensa: 58",buy:"No",sell:"N/D",drop:"Drakon the Devourer",status:"Nivel y precio pendientes"},
+
+{cat:"Escudos",name:"Wooden Shield",level:"—",stat:"Defensa: 16",buy:"No",sell:"40",drop:"Se obtiene al comenzar",status:"Fuente comunitaria"},
+{cat:"Escudos",name:"Studded Shield",level:"25",stat:"Defensa: 22",buy:"430",sell:"110",drop:"Mummy Lv. 25",status:"Fuente comunitaria"},
+{cat:"Escudos",name:"Iron Shield",level:"75",stat:"Defensa: 28",buy:"7.200",sell:"1.800",drop:"Skeleton Warrior Lv. 90",status:"Fuente comunitaria"},
+{cat:"Escudos",name:"Soldier Shield",level:"125",stat:"Defensa: 35 (variantes con bonificación reportadas)",buy:"No",sell:"9.600",drop:"Drow Assassin Lv. 120",status:"Variantes por verificar"},
+{cat:"Escudos",name:"Battle Shield",level:"175",stat:"Defensa: 42 (variante +1 reportada)",buy:"No",sell:"105.000",drop:"Lizard Captain Lv. 180",status:"Nombre/variante difiere entre fuentes"},
+{cat:"Escudos",name:"Gargoyle Shield",level:"175",stat:"Defensa: 40–42 (variantes +1/+2)",buy:"No",sell:"N/D",drop:"Gargoyle Lv. 190",status:"Precios pendientes"},
+{cat:"Escudos",name:"Dragon Shield",level:"275",stat:"Defensa: 48–50 (variantes +1/+2/+3)",buy:"No",sell:"155.000",drop:"Dragon Lv. 250",status:"Fuente comunitaria"},
+{cat:"Escudos",name:"Minotaur Shield",level:"275",stat:"Defensa: 48–50 (variantes +1/+2/+3)",buy:"No",sell:"155.000",drop:"Minotaur Lv. 225 · Lv. 250 · Lv. 275",status:"Fuente comunitaria"},
+{cat:"Escudos",name:"Icy Shield",level:"375",stat:"Defensa: 54–56 (variantes +1/+2/+3)",buy:"No",sell:"205.000",drop:"Yeti Lv. 350",status:"Fuente comunitaria"},
+{cat:"Escudos",name:"Lava Shield",level:"375",stat:"Defensa: 54–56 (variantes +1/+2/+3)",buy:"No",sell:"N/D",drop:"Orthrus Lv. 400",status:"Precio pendiente"},
+{cat:"Escudos",name:"Golden Shield",level:"450",stat:"Defensa: 60–62 (variantes +1/+2/+3)",buy:"No",sell:"N/D",drop:"Demon Lv. 450",status:"Precio pendiente"},
+
+{cat:"Pociones",name:"Health Potion",level:"—",stat:"Restaura 70–130 HP",buy:"50",sell:"25",drop:"Supplies Merchant",status:"Fuente comunitaria",quantities:"1 / 10 / 50 / 100 / 200 unidades",quantityBuy:"1: 50 · 10: 500 · 50: 2.500 · 100: 5.000 · 200: 10.000 monedas",quantitySell:"1: 25 · 10: 250 · 50: 1.250 · 100: 2.500 · 200: 5.000 monedas",quantityNote:"Totales calculados multiplicando el precio unitario listado en la ficha; confirmar en NPC."},
+{cat:"Pociones",name:"Greater Health Potion",level:"75",stat:"Restaura 200–300 HP",buy:"150",sell:"75",drop:"Supplies Merchant",status:"Fuente comunitaria",quantities:"1 / 10 / 50 / 100 / 200 unidades",quantityBuy:"1: 150 · 10: 1.500 · 50: 7.500 · 100: 15.000 · 200: 30.000 monedas",quantitySell:"1: 75 · 10: 750 · 50: 3.750 · 100: 7.500 · 200: 15.000 monedas",quantityNote:"Totales calculados multiplicando el precio unitario listado en la ficha; confirmar en NPC."},
+{cat:"Pociones",name:"Super Health Potion",level:"150",stat:"Restaura 400–600 HP",buy:"350",sell:"175",drop:"Supplies Merchant",status:"Fuente comunitaria",quantities:"1 / 10 / 50 / 100 / 200 unidades",quantityBuy:"1: 350 · 10: 3.500 · 50: 17.500 · 100: 35.000 · 200: 70.000 monedas",quantitySell:"1: 175 · 10: 1.750 · 50: 8.750 · 100: 17.500 · 200: 35.000 monedas",quantityNote:"Totales calculados multiplicando el precio unitario listado en la ficha; confirmar en NPC."},
+{cat:"Pociones",name:"Ultimate Health Potion",level:"250",stat:"Poción de vida; frasco con estrella dorada",buy:"PENDIENTE (se vende en el Supplies Merchant)",sell:"PENDIENTE",drop:"Supplies Merchant",status:"PENDIENTE",quantities:"1 / 10 / 50 / 100 / 200 unidades",quantityBuy:"PENDIENTE: todavía no tenemos el precio por cantidad",quantitySell:"No aplica / PENDIENTE",quantityNote:"En el Supplies Merchant aparece en las cinco cantidades, pero falta el precio de cada una."},
+{cat:"Pociones",name:"Mana Potion",level:"—",stat:"Restaura 70–130 Mana",buy:"50",sell:"25",drop:"Supplies Merchant",status:"Fuente comunitaria",quantities:"1 / 10 / 50 / 100 / 200 unidades",quantityBuy:"1: 50 · 10: 500 · 50: 2.500 · 100: 5.000 · 200: 10.000 monedas",quantitySell:"1: 25 · 10: 250 · 50: 1.250 · 100: 2.500 · 200: 5.000 monedas",quantityNote:"Totales calculados multiplicando el precio unitario listado en la ficha; confirmar en NPC."},
+{cat:"Pociones",name:"Greater Mana Potion",level:"75",stat:"Restaura 200–300 Mana",buy:"150",sell:"50–75 (fuentes difieren)",drop:"Supplies Merchant",status:"Venta contradictoria",quantities:"1 / 10 / 50 / 100 / 200 unidades",quantityBuy:"1: 150 · 10: 1.500 · 50: 7.500 · 100: 15.000 · 200: 30.000 monedas",quantitySell:"Pendiente: fuentes comunitarias difieren monedas",quantityNote:"Totales calculados multiplicando el precio unitario listado en la ficha; confirmar en NPC."},
+{cat:"Pociones",name:"Super Mana Potion",level:"150",stat:"Restaura 400–600 Mana",buy:"350",sell:"75–175 (fuentes difieren)",drop:"Supplies Merchant",status:"Venta contradictoria",quantities:"1 / 10 / 50 / 100 / 200 unidades",quantityBuy:"1: 350 · 10: 3.500 · 50: 17.500 · 100: 35.000 · 200: 70.000 monedas",quantitySell:"Pendiente: fuentes comunitarias difieren monedas",quantityNote:"Totales calculados multiplicando el precio unitario listado en la ficha; confirmar en NPC."},
+{cat:"Pociones",name:"Ultimate Mana Potion",level:"250",stat:"Poción de maná; frasco con estrella dorada",buy:"Supplies Merchant: 130.000 monedas por el paquete de 200 · Supporter Merchant: 7 diamantes por el paquete de 200",sell:"PENDIENTE",drop:"Supplies Merchant / Supporter Merchant",status:"CONFIRMADO",quantities:"1 / 10 / 50 / 100 / 200 unidades; solo el paquete de 200 tiene precio confirmado",quantityBuy:"200 unidades: 130.000 monedas (Supplies Merchant) · 200 unidades: 7 diamantes (Supporter Merchant) · 1 / 10 / 50 / 100: PENDIENTE",quantitySell:"No aplica / PENDIENTE",quantityNote:"Ojo: 130.000 de oro es el precio del paquete de 200, no de una poción. También se ofrece en 1, 10, 50 y 100, todavía sin precio. Los 7 diamantes salen de aportes de la comunidad."},
+{cat:"Pociones",name:"Halloween Potion",level:"—",stat:"Transforma la cara del personaje temporalmente",buy:"No",sell:"N/D",drop:"Haunted Willow (evento Halloween)",status:"Precio pendiente"},
+{cat:"Pociones",name:"Christmas Candy",level:"—",stat:"Consumible de evento; efecto por confirmar",buy:"No",sell:"N/D",drop:"Santa Claus/Evil Santa (evento navideño)",status:"Efecto y precio pendientes"},
+
+{cat:"Mochilas",name:"Bag",level:"—",stat:"Capacidad: 8 espacios",buy:"No",sell:"40",drop:"Goblin Lv. 15",status:"Fuente comunitaria"},
+{cat:"Mochilas",name:"Silver Bag",level:"—",stat:"Capacidad: 26 espacios",buy:"430",sell:"110",drop:"Mummy Lv. 25 · Pharaoh Lv. 35",status:"Fuente comunitaria"},
+{cat:"Mochilas",name:"Blue Bag",level:"—",stat:"Capacidad: 32 espacios",buy:"1.540",sell:"385",drop:"Assassin Lv. 45",status:"Fuente comunitaria"},
+{cat:"Mochilas",name:"Backpack",level:"—",stat:"Capacidad: 38 espacios",buy:"8.000",sell:"2.000",drop:"Skeleton Lv. 75 · Skeleton Warrior Lv. 90",status:"Fuente comunitaria"},
+{cat:"Mochilas",name:"Silver Backpack",level:"—",stat:"Capacidad: 44 espacios",buy:"No",sell:"5.000",drop:"Vampire Lv. 100 · Red Vampire Lv. 110",status:"Fuente comunitaria"},
+{cat:"Mochilas",name:"Blue Backpack",level:"—",stat:"Capacidad: 48 espacios",buy:"No",sell:"12.000",drop:"Drow Assassin Lv. 120 · Ranger Lv. 125 · Mage Lv. 130 · Fighter Lv. 135 · Sorceress Lv. 140",status:"Fuente comunitaria"},
+{cat:"Mochilas",name:"Green Backpack",level:"—",stat:"Capacidad: 56 / 58 / 60 (variantes)",buy:"No",sell:"105.000",drop:"Lizard High Shaman Lv. 190",status:"Variantes por confirmar"},
+{cat:"Mochilas",name:"Dragon Backpack",level:"—",stat:"Capacidad: 64 / 66 / 68 (variantes)",buy:"No",sell:"155.000",drop:"Dragon Warden Lv. 280",status:"Variantes por confirmar"},
+{cat:"Mochilas",name:"Icy Backpack",level:"—",stat:"Capacidad: 72 / 74 / 76 (variantes)",buy:"No",sell:"N/D",drop:"Yeti Lv. 350",status:"Precio pendiente"},
+
+{cat:"Jefes",name:"Slime Lord",level:"—",stat:"Jefe; recompensa reportada: oro y Swift Boots",buy:"No aplica",sell:"No aplica",drop:"Swift Boots",status:"Ubicación y drop por confirmar"},
+{cat:"Jefes",name:"Goblin Lord",level:"—",stat:"Jefe de Goblins III",buy:"No aplica",sell:"No aplica",drop:"Oro · Ring · Reinforced Ring · Life Ring · Soul Ring (según fuentes)",status:"Lista de drops comunitaria"},
+{cat:"Jefes",name:"Kamon the Cursed",level:"—",stat:"Jefe de Mummy III",buy:"No aplica",sell:"No aplica",drop:"Oro · Life Ring · Soul Ring",status:"Lista de drops comunitaria"},
+{cat:"Jefes",name:"Vampire King",level:"—",stat:"Jefe de Vampire II",buy:"No aplica",sell:"No aplica",drop:"Oro · Defense/Magic/Melee/Distance Ring +5",status:"Lista de drops comunitaria"},
+{cat:"Jefes",name:"Drow King",level:"—",stat:"Jefe asociado a Drow III",buy:"No aplica",sell:"No aplica",drop:"Sin drop confirmado en la fuente",status:"Estado de aparición por verificar"},
+{cat:"Jefes",name:"General Krinok",level:"—",stat:"Jefe de Lizard III",buy:"No aplica",sell:"No aplica",drop:"Oro · Defense/Magic/Melee/Distance Ring +10",status:"Lista de drops comunitaria"},
+{cat:"Jefes",name:"Haunted Willow",level:"—",stat:"Jefe de evento Halloween",buy:"No aplica",sell:"No aplica",drop:"Halloween Potion · anillos +5",status:"Evento estacional"},
+{cat:"Jefes",name:"Santa Claus / Evil Santa",level:"—",stat:"Jefe de evento navideño",buy:"No aplica",sell:"No aplica",drop:"Christmas Candy · anillos +10 · Swift Boots · Spiked Ring",status:"Nombre varía según fuente/evento"},
+
+{cat:"Pendientes",name:"Life Pendant",level:"45",stat:"Regeneración de vida: +1",buy:"No",sell:"5.000",drop:"Vampire Lv. 110",status:"Fuente comunitaria"},
+{cat:"Pendientes",name:"Soul Pendant",level:"45",stat:"Regeneración de maná: +1",buy:"No",sell:"5.000",drop:"Drow Mage Lv. 130",status:"Fuente comunitaria"},
+{cat:"Pendientes",name:"Healer Necklace",level:"—",stat:"Healer: +5%",buy:"No",sell:"N/D",drop:"General Krinok · Goliath (según wiki ES)",status:"Drop y precio por confirmar"},
+{cat:"Pendientes",name:"Recovery Necklace",level:"—",stat:"Recovery: +5%",buy:"No",sell:"N/D",drop:"General Krinok · Goliath (según wiki ES)",status:"Drop y precio por confirmar"},
+{cat:"Pendientes",name:"Superior Healer Necklace",level:"—",stat:"Healer: +10%",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"},
+{cat:"Pendientes",name:"Superior Recovery Necklace",level:"—",stat:"Recovery: +10%",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"},
+{cat:"Pendientes",name:"Defense Necklace",level:"—",stat:"Armadura: +1 · Defense: +5",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"},
+{cat:"Pendientes",name:"Melee Necklace",level:"—",stat:"Armadura: +1 · Melee: +5",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"},
+{cat:"Pendientes",name:"Distance Necklace",level:"—",stat:"Armadura: +1 · Distance: +5",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"},
+{cat:"Pendientes",name:"Magic Necklace",level:"—",stat:"Armadura: +1 · Magic: +5",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"},
+{cat:"Pendientes",name:"Superior Defense Necklace",level:"—",stat:"Armadura: +1 · Defense: +10",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"},
+{cat:"Pendientes",name:"Superior Melee Necklace",level:"—",stat:"Armadura: +1 · Melee: +10",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"},
+{cat:"Pendientes",name:"Superior Distance Necklace",level:"—",stat:"Armadura: +1 · Distance: +10",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"},
+{cat:"Pendientes",name:"Superior Magic Necklace",level:"—",stat:"Armadura: +1 · Magic: +10",buy:"No",sell:"N/D",drop:"No confirmado",status:"Drop y precio pendientes"}
+];
+
+const weaponData = [
+// ESPADAS — cifras procedentes de tablas comunitarias; las variantes de rareza/forja se distinguen en cada ficha.
+{cat:"Espadas",name:"Golden Training Dagger",level:"—",stat:"Ataque: 9 (registro principal solicitado)",bonus:"Versión dorada de la Training Dagger. No confundir con la normal, que tiene 5 de ataque.",buy:"No se vende a NPC",sell:"PENDIENTE",drop:"Demon Lv. 450",obtain:"Drop de Demon (nivel 450).",location:"Zona de Demon",status:"PENDIENTE",sourceName:"Juego + noticias oficiales (act. 1.22)",sourceUrl:"https://www.rucoyonline.com/news",notes:"Las Golden Training las sueltan los Demons. Para esta ficha se registra ataque 9, según el dato confirmado en el proyecto. La fuente comunitaria también documenta variantes de 7, 9, 11 y 13 según rareza/fondo; no se mezclan con la Training Dagger normal de ataque 5. Precio NPC pendiente.",icon:"⚔️"},
+{cat:"Espadas",name:"Training Dagger",level:"—",stat:"Ataque: 5",bonus:"Versión normal de entrenamiento. No confundir con la Golden Training Dagger.",buy:"1.000 (precio de wiki comunitaria; falta confirmar en el NPC)",sell:"250 (precio de wiki comunitaria; falta confirmar en el NPC)",drop:"PENDIENTE",obtain:"Arma de entrenamiento; de dónde sale: PENDIENTE",location:"PENDIENTE",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Swords",sourceUrl:"https://rucoy.fandom.com/wiki/Swords",notes:"Ataque base 5. Se muestra aparte de la Golden Training Dagger.",icon:"⚔️"},
+{cat:"Espadas",name:"Short Sword",level:"25",stat:"Ataque: 20 / 22 / 24",bonus:"No se indica buff adicional en la tabla consultada.",buy:"430",sell:"110 / 345 / 690 (valores por variante; relación exacta no detallada)",drop:"Assassin Lv. 45 · Assassin Lv. 50 · Assassin Lv. 55",obtain:"Compra NPC y drop de Assassin.",location:"Gear Merchant (Town I / Town II); también Assassin en las zonas donde aparece.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Swords",sourceUrl:"https://rucoy.fandom.com/wiki/Swords",notes:"La wiki española muestra Mummy Lv. 25 y Assassin Lv. 50 repetido; la tabla inglesa detalla Assassin Lv. 45, 50 y 55. Se deja la lista inglesa más específica y se deja registrada la discrepancia.",icon:"⚔️"},
+{cat:"Espadas",name:"Sword",level:"75",stat:"Ataque: 25 / 27 / 29",bonus:"No se indica buff adicional.",buy:"7.200",sell:"1.800 / 3.600 / 7.200 (valores por variante)",drop:"Skeleton Warrior Lv. 90",obtain:"Compra NPC y drop de Skeleton Warrior.",location:"Gear Merchant (Town I / Town II); Skeleton Warrior.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Swords",sourceUrl:"https://rucoy.fandom.com/wiki/Swords",notes:"La versión española señala también Skeleton Warrior Lv. 90. La lista inglesa consultada no explicita las rarezas asociadas a cada precio.",icon:"⚔️"},
+{cat:"Espadas",name:"Broadsword",level:"125",stat:"Ataque: 30 / 32 / 34",bonus:"Variante especial reportada: Melee +1 junto con Ataque 34.",buy:"No disponible en NPC",sell:"12.400 / 24.800 / 49.600 (valores de tabla; variantes no explicadas)",drop:"Drow Fighter Lv. 135",obtain:"Drop de Drow Fighter.",location:"Drow Fighter Lv. 135.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Swords",sourceUrl:"https://rucoy.fandom.com/wiki/Swords",notes:"La tabla comunitaria lista una variante de 34 con Melee +1; no atribuye de forma explícita todos los precios a cada rareza.",icon:"⚔️"},
+{cat:"Espadas",name:"Lizard Slayer",level:"175",stat:"Ataque base: 35 / 37 / 39",bonus:"Melee +1 reportado en una variante; la lista ampliada también muestra 41 +1 Melee y 43 +2 Melee.",buy:"No disponible en NPC",sell:"45.000 / 105.000 / 210.000 / 210.000 (tabla comunitaria)",drop:"Lizard Warrior Lv. 150 · Lizard Captain Lv. 180",obtain:"Drop de Lizard Warrior y Lizard Captain.",location:"Zonas de Lizard; la tabla no detalla la sala exacta.",status:"FUENTE COMUNITARIA",sourceName:"Wikia ES · Espadas / Sword List",sourceUrl:"https://rucoy-online.fandom.com/es/wiki/Espadas",notes:"Discrepancia de variantes: la tabla clásica muestra 35/37/39 y 39 +1 Melee; la lista ampliada de Sword List incluye variantes 41 +1 y 43 +2. No se equiparan sin comprobación in-game.",icon:"⚔️"},
+{cat:"Espadas",name:"Gargoyle Slayer",level:"175",stat:"Ataque reportado: 35 / 37 / 39; otra tabla muestra 37 / 39 / 39 +1 Melee.",bonus:"La página individual indica que la versión listada no tiene rareza Ultra Rare ni +1 Melee; otra tabla comunitaria sí muestra una línea +1. Discrepancia pendiente.",buy:"No disponible en NPC",sell:"45.000 (página individual comunitaria)",drop:"Djinn · Dead Eyes Lv. 170 · Gargoyle Lv. 190 (tabla ES); Djinn (página individual)",obtain:"Drop atribuido a monstruos del conjunto Gargoyle.",location:"Zonas de Djinn, Dead Eyes y Gargoyle; ubicación exacta por monstruo pendiente.",status:"PENDIENTE",sourceName:"Wikia ES · Espadas / Gargoyle Slayer",sourceUrl:"https://rucoy-online.fandom.com/es/wiki/Espadas",notes:"Hay contradicción entre la tabla española y la página individual del objeto sobre el daño, el buff y los monstruos que lo sueltan. No se elige una versión como definitiva.",icon:"⚔️"},
+{cat:"Espadas",name:"Minotaur Slayer",level:"275",stat:"Ataque: 40 +1 Melee / 42 +2 Melee / 44 +3 Melee",bonus:"La lista ampliada también registra variantes forjadas de 46 +4 Melee y 48 +5 Melee.",buy:"No disponible en NPC",sell:"155.000 (tabla comunitaria)",drop:"Minotaur Lv. 225 · Lv. 250 · Lv. 275",obtain:"Drop de Minotaur.",location:"Zonas Mino; la tabla individual detalla niveles 225, 250 y 275.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Minotaur Slayer / Sword List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Minotaur_Slayer",notes:"La página individual confirma nivel requerido 275, ataque base y venta reportada. Las variantes +4/+5 aparecen en la lista ampliada y requieren contraste con el sistema de forja actual.",icon:"⚔️"},
+{cat:"Espadas",name:"Dragon Slayer",level:"275",stat:"Ataque: 40 +1 Melee / 42 +2 Melee / 44 +3 Melee",bonus:"La lista ampliada registra variantes forjadas de 46 +4 Melee y 48 +5 Melee.",buy:"No disponible en NPC",sell:"155.000",drop:"Dragon Lv. 250 · Dragon Warden Lv. 280",obtain:"Drop de Dragon y Dragon Warden.",location:"Zona de Dragon; la tabla no especifica coordenadas.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Swords / Sword List",sourceUrl:"https://rucoy.fandom.com/wiki/Swords",notes:"Los valores de ataque y venta constan en la tabla comunitaria; los rangos superiores dependen de la lista de forja ampliada.",icon:"⚔️"},
+{cat:"Espadas",name:"Icy Broadsword",level:"375",stat:"Ataque: 45 +1 Melee / 47 +2 Melee / 49 +3 Melee",bonus:"Sword List también publica 51 +4 Melee y 53 +5 Melee como variantes forjadas.",buy:"No disponible en NPC",sell:"205.000",drop:"Yeti Lv. 350",obtain:"Drop de Yeti.",location:"Zona de Yeti.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Swords / Sword List",sourceUrl:"https://rucoy.fandom.com/wiki/Swords",notes:"La tabla clásica contiene tres variantes; la lista de forja comunitaria incorpora +4 y +5. Confirmar el alcance de forja dentro del juego.",icon:"⚔️"},
+{cat:"Espadas",name:"Lava Broadsword",level:"375",stat:"Ataque: 45 +1 Melee / 47 +2 Melee / 49 +3 Melee",bonus:"Sword List también publica 51 +4 Melee y 53 +5 Melee como variantes forjadas.",buy:"No disponible en NPC",sell:"205.000 (lista comunitaria ampliada)",drop:"Orthrus Lv. 400 (lista comunitaria de Lava Set)",obtain:"Drop atribuido a Orthrus; confirmar dentro del juego.",location:"Zona de Orthrus.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Sword List / Lava Set",sourceUrl:"https://rucoy-online.fandom.com/wiki/Sword_List",notes:"La tabla española antigua no indicaba drop ni precio; la lista ampliada y la página Lava Set relacionan esta arma con Orthrus y reportan 205.000 de venta.",icon:"⚔️"},
+{cat:"Espadas",name:"Golden Broadsword",level:"450",stat:"Ataque: 50 +1 Melee / 52 +2 Melee / 54 +3 Melee / 56 +4 Melee / 58 +5 Melee / 60 +10 Melee",bonus:"Buff Melee según variante: +1, +2, +3, +4, +5 o +10.",buy:"No disponible en NPC",sell:"PENDIENTE (la lista de objetos consultada muestra '?')",drop:"Demon Lv. 450",obtain:"Drop de Demon.",location:"Zona de Demon.",status:"PENDIENTE",sourceName:"Wikia · Sword List / Golden Set",sourceUrl:"https://rucoy-online.fandom.com/wiki/Sword_List",notes:"Ataques y variantes publicados por la lista comunitaria. El precio de venta NPC no está indicado de forma fiable; no usar el precio de intercambio entre jugadores como sustituto.",icon:"⚔️"},
+
+// ARCOS
+{cat:"Arcos",name:"Golden Training Bow",level:"—",stat:"Ataque a distancia: 7 / 9 / 11 / 13 (según el fondo)",bonus:"Versión dorada de la Training Bow. No confundir con la normal, que tiene 5 de ataque.",buy:"No se vende a NPC",sell:"PENDIENTE",drop:"Demon Lv. 450",obtain:"Drop de Demon (nivel 450).",location:"Zona de Demon",status:"PENDIENTE",sourceName:"Juego + noticias oficiales (act. 1.22)",sourceUrl:"https://www.rucoyonline.com/news",notes:"Las Golden Training las sueltan los Demons de nivel 450. Según la act. 1.22 existen con ataque 7, 9, 11 y 13, y el daño depende del color de fondo (la rareza) del objeto. Falta confirmar qué fondo corresponde a cada valor y el precio de venta.",icon:"🏹"},
+{cat:"Arcos",name:"Training Bow",level:"—",stat:"Ataque a distancia: 5",bonus:"Versión normal de entrenamiento. No confundir con la Golden Training Bow.",buy:"1.000 (precio de wiki comunitaria; falta confirmar en el NPC)",sell:"250 (precio de wiki comunitaria; falta confirmar en el NPC)",drop:"PENDIENTE",obtain:"Arco de entrenamiento; de dónde sale: PENDIENTE",location:"PENDIENTE",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Bows",sourceUrl:"https://rucoy.fandom.com/wiki/Bows",notes:"Ataque base 5. Se muestra aparte de la Golden Training Bow.",icon:"🏹"},
+{cat:"Arcos",name:"Studded Bow",level:"25",stat:"Ataque a distancia: 20 / 22 / 24",bonus:"No se indica buff adicional.",buy:"430",sell:"110 / 345 / 690 (valores por variante; relación exacta no detallada)",drop:"Mummy Lv. 25 · Assassin Lv. 55 (tabla EN); Assassin Lv. 50 aparece en la tabla ES",obtain:"Compra NPC y drop de Mummy o Assassin.",location:"Gear Merchant (Town I / Town II); Mummy y Assassin.",status:"PENDIENTE",sourceName:"Rucoy Wiki · Bows / Wikia ES · Arcos",sourceUrl:"https://rucoy.fandom.com/wiki/Bows",notes:"Discrepancia en los monstruos: la tabla inglesa indica Assassin Lv. 55; la española muestra Assassin Lv. 50 repetido. Mantener ambos reportes hasta verificar.",icon:"🏹"},
+{cat:"Arcos",name:"Iron Bow",level:"75",stat:"Ataque a distancia: 25 / 27 / 29",bonus:"No se indica buff adicional.",buy:"7.200",sell:"1.800 / 3.600 / 7.200 (valores por variante)",drop:"Skeleton Archer Lv. 90 (tabla EN) / Lv. 80 (tabla ES)",obtain:"Compra NPC y drop de Skeleton Archer.",location:"Gear Merchant (Town I / Town II); Skeleton Archer.",status:"PENDIENTE",sourceName:"Rucoy Wiki · Bows / Wikia ES · Arcos",sourceUrl:"https://rucoy.fandom.com/wiki/Bows",notes:"Discrepancia explícita de nivel del monstruo: la tabla inglesa dice Skeleton Archer Lv. 90 y la tabla española Lv. 80. El nivel requerido del arco es 75; no confundirlo con el nivel del monstruo.",icon:"🏹"},
+{cat:"Arcos",name:"Drow Bow",level:"125",stat:"Ataque a distancia: 30 / 32 / 34",bonus:"Variante especial: 34 +1 Distance.",buy:"No disponible en NPC",sell:"10.400 / 20.800 / 41.600 / 45.000 (valores por variante en tabla ES)",drop:"Drow Ranger Lv. 125",obtain:"Drop de Drow Ranger.",location:"Zona Drow; Drow Ranger Lv. 125.",status:"FUENTE COMUNITARIA",sourceName:"Wikia ES · Arcos",sourceUrl:"https://rucoy-online.fandom.com/es/wiki/Arcos",notes:"La tabla de Bow List inglesa muestra 12.400 Gold de venta para una versión, mientras que la tabla española desglosa 10.400 / 20.800 / 41.600 / 45.000. Precio por variante pendiente de reconciliar.",icon:"🏹"},
+{cat:"Arcos",name:"Lizard Bow",level:"175",stat:"Ataque a distancia: 35 / 37 / 39",bonus:"Variante especial: 39 +1 Distance; Bow List ampliada registra +2 en una variante superior.",buy:"No disponible en NPC",sell:"45.000 / 95.000 / 190.000 / 190.000 (tabla EN)",drop:"Lizard Archer Lv. 160",obtain:"Drop de Lizard Archer.",location:"Zona Lizard; Lizard Archer Lv. 160.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Bow List / Wikia ES · Arcos",sourceUrl:"https://rucoy-online.fandom.com/wiki/Bow_List",notes:"La tabla española contiene un primer valor escrito como 4.750, mientras que la inglesa reporta 45.000; se deja 45.000 como lectura inglesa y se deja constancia del conflicto.",icon:"🏹"},
+{cat:"Arcos",name:"Gargoyle Bow",level:"175",stat:"Ataque a distancia: 35 / 37 / 39; la tabla ES muestra 37 / 39 / 39 +1 Distance.",bonus:"Bow List ampliada reporta variantes 41 +1 Distance y 43 +2 Distance. Diferencias entre tablas pendientes.",buy:"No disponible en NPC",sell:"45.000 / 95.000 / 190.000 / 190.000 (tabla comunitaria de set)",drop:"Gargoyle Lv. 190 (Bow List); algunas fuentes del set citan también Dead Eyes",obtain:"Drop atribuido al conjunto Gargoyle.",location:"Zonas Gargoyle; ubicación exacta por verificar.",status:"PENDIENTE",sourceName:"Wikia ES · Arcos / Bow List / Gargoyle Set",sourceUrl:"https://rucoy-online.fandom.com/wiki/Bow_List",notes:"El daño, las rarezas y el drop no coinciden por completo entre tablas comunitarias. No completar variantes faltantes por analogía con otros arcos.",icon:"🏹"},
+{cat:"Arcos",name:"Minotaur Bow",level:"275",stat:"Ataque a distancia: 40 +1 / 42 +2 / 44 +3",bonus:"Bow List ampliada registra también +4 y +5 en las variantes forjadas.",buy:"No disponible en NPC",sell:"155.000 (Bow List)",drop:"Minotaur Lv. 225 (lista comunitaria); niveles 250 y 275 requieren confirmar drop del arco",obtain:"Drop atribuido al conjunto Minotaur.",location:"Zonas Mino.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Bow List / Minotaur Set",sourceUrl:"https://rucoy-online.fandom.com/wiki/Bow_List",notes:"La lista ampliada confirma la variante y precio base; las fuentes de set muestran varios monstruos Minotaur, pero la asignación exacta de este arco a cada nivel no está clara.",icon:"🏹"},
+{cat:"Arcos",name:"Dragon Bow",level:"275",stat:"Ataque a distancia: 40 +1 / 42 +2 / 44 +3",bonus:"Bow List ampliada registra también 46 +4 y 48 +5 Distance.",buy:"No disponible en NPC",sell:"155.000",drop:"Dragon Lv. 250 · Dragon Warden Lv. 280",obtain:"Drop de Dragon y Dragon Warden.",location:"Zona Dragon.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Bows / Bow List",sourceUrl:"https://rucoy.fandom.com/wiki/Bows",notes:"La tabla general informa variantes hasta +3; la Bow List registra variantes forjadas superiores.",icon:"🏹"},
+{cat:"Arcos",name:"Icy Bow",level:"375",stat:"Ataque a distancia: 45 +1 / 47 +2 / 49 +3",bonus:"Bow List ampliada reporta 51 +4 y 53 +5 Distance.",buy:"No disponible en NPC",sell:"205.000",drop:"Yeti Lv. 350",obtain:"Drop de Yeti.",location:"Zona de Yeti.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Bows / Icy Bow",sourceUrl:"https://rucoy-online.fandom.com/wiki/Icy_Bow",notes:"Las tablas consultadas vinculan Icy Bow con Yeti. Verificar en juego las rarezas forjadas superiores.",icon:"🏹"},
+{cat:"Arcos",name:"Lava Bow",level:"375",stat:"Ataque a distancia: 45 +1 / 47 +2 / 49 +3",bonus:"Bow List ampliada reporta 51 +4 y 53 +5 Distance.",buy:"No disponible en NPC",sell:"205.000 (Bow List)",drop:"Orthrus Lv. 400 (Lava Set)",obtain:"Drop atribuido a Orthrus.",location:"Zona de Orthrus.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Bow List / Lava Set",sourceUrl:"https://rucoy-online.fandom.com/wiki/Bow_List",notes:"La tabla española antigua deja drop y venta en '?'; la lista ampliada y la página Lava Set relacionan la pieza con Orthrus y reportan 205.000.",icon:"🏹"},
+{cat:"Arcos",name:"Golden Bow",level:"450",stat:"Ataque a distancia: 50 +1 / 52 +2 / 54 +3 / 56 +4 / 58 +5 / 60 +10",bonus:"Buff Distance según variante: +1, +2, +3, +4, +5 o +10.",buy:"No disponible en NPC",sell:"PENDIENTE (precio no indicado en la lista consultada)",drop:"Demon Lv. 450",obtain:"Drop de Demon.",location:"Zona de Demon.",status:"PENDIENTE",sourceName:"Wikia · Bow List / Golden Set",sourceUrl:"https://rucoy-online.fandom.com/wiki/Bow_List",notes:"Las variantes de ataque están documentadas; el precio de venta NPC aparece como desconocido. No sustituirlo por valor de mercado.",icon:"🏹"},
+
+// VARITAS
+{cat:"Varitas",name:"Golden Training Wand",level:"—",stat:"Ataque mágico: 7 / 9 / 11 / 13 (según el fondo)",bonus:"Versión dorada de la Training Wand. No confundir con la normal, que tiene 5 de ataque.",buy:"No se vende a NPC",sell:"PENDIENTE",drop:"Demon Lv. 450",obtain:"Drop de Demon (nivel 450).",location:"Zona de Demon",status:"PENDIENTE",sourceName:"Juego + noticias oficiales (act. 1.22)",sourceUrl:"https://www.rucoyonline.com/news",notes:"Las Golden Training las sueltan los Demons de nivel 450. Según la act. 1.22 existen con ataque 7, 9, 11 y 13, y el daño depende del color de fondo (la rareza) del objeto. Falta confirmar qué fondo corresponde a cada valor y el precio de venta.",icon:"🪄"},
+{cat:"Varitas",name:"Training Wand",level:"—",stat:"Ataque mágico: 5",bonus:"Versión normal de entrenamiento. No confundir con la Golden Training Wand.",buy:"1.000 (precio de wiki comunitaria; falta confirmar en el NPC)",sell:"250 (precio de wiki comunitaria; falta confirmar en el NPC)",drop:"PENDIENTE",obtain:"Varita de entrenamiento; de dónde sale: PENDIENTE",location:"PENDIENTE",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Wands",sourceUrl:"https://rucoy.fandom.com/wiki/Wands",notes:"Ataque base 5. Se muestra aparte de la Golden Training Wand.",icon:"🪄"},
+{cat:"Varitas",name:"Novice Wand",level:"25",stat:"Ataque mágico: 20 / 22 / 24",bonus:"No se indica buff adicional.",buy:"430",sell:"110 / 345 / 690 (valores por variante)",drop:"Pharaoh Lv. 35 · Assassin Lv. 50 · Assassin Lv. 55",obtain:"Compra NPC y drop de Pharaoh o Assassin.",location:"Gear Merchant (Town I / Town II); Pharaoh y Assassin.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Wands",sourceUrl:"https://rucoy.fandom.com/wiki/Wands",notes:"Datos de la tabla comunitaria; no hay desglose seguro del nivel de rareza asociado a cada precio.",icon:"🪄"},
+{cat:"Varitas",name:"Priest Wand",level:"75",stat:"Ataque mágico: 25 / 27 / 29",bonus:"No se indica buff adicional.",buy:"6.400",sell:"1.600 / 3.200 / 6.400 (valores por variante)",drop:"Skeleton Lv. 75",obtain:"Compra NPC y drop de Skeleton.",location:"Gear Merchant (Town I / Town II); Skeleton.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Wands",sourceUrl:"https://rucoy.fandom.com/wiki/Wands",notes:"Las cifras de daño y precios proceden de la tabla comunitaria inglesa.",icon:"🪄"},
+{cat:"Varitas",name:"Royal Priest Wand",level:"125",stat:"Ataque mágico: 30 / 32 / 34",bonus:"Variante especial: Magic +1 con ataque 34.",buy:"No disponible en NPC",sell:"11.200 / 27.200 / 54.200 / 55.000 (tabla antigua); 12.400 figura en lista ampliada",drop:"Drow Mage Lv. 130 · Drow Sorceress Lv. 140",obtain:"Drop de Drow Mage y Drow Sorceress.",location:"Zona Drow.",status:"PENDIENTE",sourceName:"Rucoy Wiki · Wands / Wand List",sourceUrl:"https://rucoy.fandom.com/wiki/Wands",notes:"Las tablas comunitarias difieren en precio y número de variantes. Se dejan las dos referencias; verificar precio NPC y forja.",icon:"🪄"},
+{cat:"Varitas",name:"Shaman Wand",level:"175",stat:"Ataque mágico: 35 / 37 / 39",bonus:"Variante especial Magic +1; Wand List ampliada incluye 41 +1 y 43 +2.",buy:"No disponible en NPC",sell:"45.000 (página individual); tablas de set también listan 55.000 / 110.000 / 220.000 / 220.000",drop:"Lizard High Shaman Lv. 190",obtain:"Drop de Lizard High Shaman.",location:"Zona Lizard High Shaman.",status:"PENDIENTE",sourceName:"Wikia · Shaman Wand / Wand List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Shaman_Wand",notes:"Hay discrepancia entre la página individual y las tablas generales respecto de precios y variantes. Se muestra todo el reporte sin elegir un precio como definitivo.",icon:"🪄"},
+{cat:"Varitas",name:"Gargoyle Wand",level:"175",stat:"Ataque mágico: 35 / 37 / 39 (lista comunitaria)",bonus:"La Wand List ampliada agrega 41 +1 Magic y 43 +2 Magic; verificar variante exacta.",buy:"No disponible en NPC",sell:"45.000 (lista comunitaria de set)",drop:"Gargoyle Lv. 190 · Dead Eyes Lv. 170 (Wand List)",obtain:"Drop atribuido al conjunto Gargoyle.",location:"Zonas Gargoyle y Dead Eyes; ubicación exacta pendiente.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Wand List / Gargoyle Set",sourceUrl:"https://rucoy-online.fandom.com/wiki/Wand_List",notes:"La lista ampliada muestra variantes adicionales a la tabla general. Confirmar en juego qué rarezas caen directamente y cuáles requieren forja.",icon:"🪄"},
+{cat:"Varitas",name:"Dragon Wand",level:"275",stat:"Ataque mágico: 40 +1 / 42 +2 / 44 +3",bonus:"Wand List ampliada registra también 46 +4 y 48 +5 Magic.",buy:"No disponible en NPC",sell:"155.000",drop:"Dragon Lv. 250 · Dragon Warden Lv. 280",obtain:"Drop de Dragon y Dragon Warden.",location:"Zona Dragon.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Wands / Wand List",sourceUrl:"https://rucoy.fandom.com/wiki/Wands",notes:"La página general lista tres variantes; la lista de objetos ampliada incorpora variantes forjadas +4/+5.",icon:"🪄"},
+{cat:"Varitas",name:"Minotaur Wand",level:"275",stat:"Ataque mágico: 40 +1 / 42 +2 / 44 +3",bonus:"Wand List ampliada registra también +4 y +5 Magic.",buy:"No disponible en NPC",sell:"155.000",drop:"Minotaur Lv. 225 · Lv. 250 · Lv. 275 (página individual / conjunto)",obtain:"Drop atribuido a Minotaur.",location:"Zonas Mino.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Minotaur Wand / Wand List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Minotaur_Wand",notes:"La página individual informa nivel requerido 275, ataque, venta y monstruos de nivel 225/250/275.",icon:"🪄"},
+{cat:"Varitas",name:"Icy Wand",level:"375",stat:"Ataque mágico: 45 +1 / 47 +2 / 49 +3",bonus:"Wand List ampliada registra 51 +4 y 53 +5 Magic.",buy:"No disponible en NPC",sell:"205.000",drop:"Yeti Lv. 350",obtain:"Drop de Yeti.",location:"Zona de Yeti.",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Wiki · Wands / Wand List",sourceUrl:"https://rucoy.fandom.com/wiki/Wands",notes:"La tabla general y la lista ampliada comparten los tres valores base; la lista ampliada agrega variantes de forja.",icon:"🪄"},
+{cat:"Varitas",name:"Lava Wand",level:"375",stat:"Ataque mágico: 45 +1 / 47 +2 / 49 +3",bonus:"La lista ampliada registra 51 +4 y 53 +5 Magic.",buy:"No disponible en NPC",sell:"205.000",drop:"Orthrus Lv. 400",obtain:"Drop de Orthrus.",location:"Zona de Orthrus.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Lava Wand / Wand List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Lava_Wand",notes:"La página individual confirma nivel requerido 375, tres valores base, Orthrus como fuente y 205.000 de venta NPC.",icon:"🪄"},
+{cat:"Varitas",name:"Golden Wand",level:"450",stat:"Ataque mágico: 50 +1 / 52 +2 / 54 +3 / 56 +4 / 58 +5 / 60 +10",bonus:"Magic según variante: +1, +2, +3, +4, +5 o +10.",buy:"No disponible en NPC",sell:"PENDIENTE (la página individual informa NA)",drop:"Demon Lv. 450",obtain:"Drop de Demon.",location:"Zona de Demon.",status:"PENDIENTE",sourceName:"Wikia · Golden Wand / Wand List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Golden_Wand",notes:"La página individual documenta nivel, ataque, buffs y Demon como fuente, pero no informa precio de venta NPC.",icon:"🪄"}
+];
+
+
+const items=document.getElementById('items'), search=document.getElementById('search'), count=document.getElementById('count'), empty=document.getElementById('empty'), statusFilter=document.getElementById('statusFilter'), categoryCounts=document.getElementById('categoryCounts');
+const categoryIcons={Espadas:"⚔️",Arcos:"🏹",Varitas:"🪄",Armaduras:"🛡️",Escudos:"🔰",Botas:"🥾",Cascos:"⛑️",Pantalones:"👖",Cinturones:"🟡",Guantes:"🧤",Pociones:"🧪",Mochilas:"🎒",Jefes:"👑",Anillos:"💍",Pendientes:"📿"};
+const allCategories=["Espadas","Arcos","Varitas","Armaduras","Escudos","Botas","Cascos","Pantalones","Cinturones","Guantes","Pociones","Mochilas","Jefes","Anillos","Pendientes"];
+const sourceLegacy="Rucoy Wiki SSZ (sin fuente individual)";
+const pendingPattern=/(pendiente|por confirmar|verificar|no disponible|datos incompletos|N\/D|contradictoria|variantes por verificar|drop y precio)/i;
+// Mantener intactos los registros heredados y enriquecer su estructura sin reemplazar sus valores.
+
+const bossData = [
+{cat:"Jefes",name:"Drow Queen",level:"—",location:"Drow II (Drow 2)",drop:"Defense Ring · Melee Ring · Distance Ring · Magic Ring · Recovery Helmet · Recovery Armor · Recovery Legs · Recovery Belt · Recovery Backpack · Healer Backpack",extra:"Jefa normal. Su minion reportado es Drow Princess. HP/EXP publicados en una tabla general: 450.000 HP / 550.000 EXP.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Drow Queen / Bosses",sourceUrl:"https://rucoy-online.fandom.com/wiki/Drow_Queen",notes:"La wiki de jefes en inglés lista Drow Queen como jefe activo en Drow II. La wiki española antigua menciona Drow King en Drow III y dice que no estaba implementado; no se asume que sean el mismo jefe." ,icon:"👑"},
+{cat:"Jefes",name:"Goliath",level:"—",location:"Gargoyle II (Gargoyle 2)",drop:"Superior Defense/Melee/Distance/Magic Ring · Recovery Set (Ultra Rare): Helmet, Armor, Gloves, Legs, Belt, Boots, Backpack · Healer Set (Ultra Rare): Helmet, Armor, Gloves, Legs, Belt, Boots, Backpack · Healer Ring · Healer Necklace · Recovery Ring · Recovery Necklace · Golden Belt (Legendary)",extra:"Jefe normal. Minion reportado: Gargoyle. HP/EXP en lista general: 600.000 / 750.000.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Goliath / Bosses",sourceUrl:"https://rucoy-online.fandom.com/wiki/Goliath",notes:"Drop table comunitaria extensa. La rareza de los objetos se indica cuando la página la especifica; verificar cambios de actualización y probabilidades." ,icon:"👑"},
+{cat:"Jefes",name:"Zarron Bravehorn",level:"—",location:"Mino VI (Mino 6)",drop:"Superior Defense/Melee/Distance/Magic Ring · Recovery Set (Legendary) · Healer Set (Legendary) · Superior Healer Ring/Necklace · Superior Recovery Ring/Necklace · Nose Ring",extra:"Jefe normal. Minion reportado: Minotaur. HP/EXP en lista general: 2.000.000 / 2.500.000.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Zarron Bravehorn / Bosses",sourceUrl:"https://rucoy-online.fandom.com/wiki/Zarron_Bravehorn",notes:"La página comunitaria también indica que las Keys dejaron de ser drops y que Nose Ring sigue en su catálogo. No se agregan Keys como drop actual." ,icon:"👑"},
+{cat:"Jefes",name:"Cerberus",level:"—",location:"Volcano II (Volcano 2)",drop:"Superior Defense/Melee/Distance/Magic Ring · Defense/Melee/Distance/Magic Necklace · Superior Defense/Melee/Distance/Magic Necklace · Golden Gloves (Left/Right) (Legendary)",extra:"Jefe normal. Minion reportado: Orthrus. HP/EXP en lista general: 5.000.000 / 4.000.000. La página lo describe como jefe de gran dificultad.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Cerberus / Bosses",sourceUrl:"https://rucoy-online.fandom.com/wiki/Cerberus",notes:"La fuente indica que antes aparecía en Dragon III y fue trasladado a Volcano II. Los valores HP/EXP proceden de la tabla general comunitaria." ,icon:"👑"},
+{cat:"Jefes",name:"Wicked Pumpkin",level:"—",location:"Evento de Halloween; ubicaciones publicadas en 2022: Desert · Goblins · Assassin Maze I · Crows (pueden variar)",drop:"Defense Ring · Melee Ring · Distance Ring · Magic Ring · Boss Jewel · Oro (cantidad no indicada)",extra:"Jefe estacional de Halloween. La fuente indica que no invoca minions y que puede aparecer en distintas zonas.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Wicked Pumpkin / Boss Jewel",sourceUrl:"https://rucoy-online.fandom.com/wiki/Wicked_Pumpkin",notes:"Las ubicaciones enumeradas corresponden a reportes publicados para 2022 y no deben tratarse como puntos permanentes actuales. Boss Jewel se vincula a los jefes del evento de Halloween." ,icon:"👑"},
+{cat:"Jefes",name:"La Calaca",level:"—",location:"Evento de Halloween; ubicaciones reportadas en 2022: Drow I · Skeleton II · Zombie · Lizard I (pueden variar)",drop:"Golden Helmet/Hood/Hat/Armor/Light Armor/Robe/Legs/Belt/Gloves/Boots (Ultra Rare) · Boss Jewel · Oro (cantidad no indicada)",extra:"Jefe estacional de Halloween. La fuente indica que invoca Skeleton Warrior como minion y no anuncia su aparición por chat.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · La Calaca / Boss Jewel",sourceUrl:"https://rucoy-online.fandom.com/wiki/La_Calaca",notes:"La página individual enumera piezas Golden Ultra Rare y Boss Jewel. Una fuente comunitaria en francés muestra además accesorios y otros drops; esa diferencia requiere contraste dentro del juego." ,icon:"👑"},
+{cat:"Jefes",name:"Evil Snowman",level:"—",location:"Evento de Navidad; Drow I en una descripción histórica. La ubicación puede cambiar con el evento.",drop:"Recovery Helmet · Recovery Armor · Recovery Gloves (Left/Right) · Recovery Legs · Recovery Belt · Recovery Boots · Recovery Backpack (Ultra Rare) · Oro (cantidad no indicada)",extra:"Jefe estacional de Navidad. La página consultada indica que no tiene minion ni aviso de aparición por chat y que es estático.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Evil Snowman",sourceUrl:"https://rucoy-online.fandom.com/wiki/Evil_Snowman",notes:"La fuente avisa que los lugares de aparición de jefes de evento han cambiado; Drow I es una ubicación descrita, no una garantía actual." ,icon:"👑"},
+{cat:"Jefes",name:"Clyde Rabbit",level:"—",location:"Evento de Pascua; ubicación pendiente.",drop:"PENDIENTE",extra:"Jefe de evento mencionado en listas comunitarias. No se encontró una ficha individual fiable con drops.",status:"PENDIENTE",sourceName:"Wikia · Bosses / lista comunitaria de eventos",sourceUrl:"https://rucoy-online.fandom.com/wiki/Bosses",notes:"No completar drops ni ubicación por analogía con Bonnie Rabbit u otros jefes." ,icon:"👑"},
+{cat:"Jefes",name:"Bonnie Rabbit",level:"—",location:"Evento de Pascua; ubicación pendiente.",drop:"PENDIENTE",extra:"Jefe de evento mencionado en listas comunitarias. No se encontró una ficha individual fiable con drops.",status:"PENDIENTE",sourceName:"Wikia · Bosses / lista comunitaria de eventos",sourceUrl:"https://rucoy-online.fandom.com/wiki/Bosses",notes:"No completar drops ni ubicación por analogía con Clyde Rabbit u otros jefes." ,icon:"👑"}
+];
+
+// Revisión selectiva de categorías heredadas: los valores originales se conservan en las notas cuando hay discrepancias.
+const patchLegacy=(cat,name,patch)=>{const x=data.find(v=>v.cat===cat&&v.name===name);if(x)Object.assign(x,patch);};
+patchLegacy("Escudos","Soldier Shield",{stat:"Defensa: 35 / variante 35 +1 Defense",bonus:"Defense +1 en una variante reportada.",sourceName:"Wikia · Shield List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Shield_List",status:"FUENTE COMUNITARIA",notes:"La tabla comunitaria Shield List lista 35 y 35 +1 Defense; conserva el requisito Lv. 125 y drop Drow Assassin Lv. 120."});
+patchLegacy("Escudos","Battle Shield",{stat:"Defensa: 42 / variante 42 +1 Defense",bonus:"Defense +1 en variante reportada.",sourceName:"Wikia · Shield List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Shield_List",status:"FUENTE COMUNITARIA",notes:"Shield List informa Lv. 175, venta NPC 105.000 y drop Lizard Captain Lv. 180."});
+patchLegacy("Escudos","Gargoyle Shield",{stat:"Defensa: 40 / 41 +1 / 42 +2",bonus:"Defense +1 o +2 según variante.",sell:"PENDIENTE",sourceName:"Wikia · Shield List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Shield_List",status:"PENDIENTE",notes:"Shield List publica defensa 40/41+1/42+2 y drop Gargoyle Lv. 190, pero no informa venta NPC."});
+patchLegacy("Escudos","Dragon Shield",{stat:"Defensa: 48 +1 / 49 +2 / 50 +3",bonus:"Defense +1 / +2 / +3 según variante.",sourceName:"Wikia · Shield List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Shield_List",status:"FUENTE COMUNITARIA",notes:"Shield List expresa las variantes como defensa 48+1, 49+2 y 50+3; la versión anterior mostraba 48–50 con variantes +1/+2/+3. Venta NPC 155.000 según tabla."});
+patchLegacy("Escudos","Minotaur Shield",{stat:"Defensa: 48 +1 / 49 +2 / 50 +3",bonus:"Defense +1 / +2 / +3 según variante.",drop:"Minotaur Lv. 225 · Minotaur 2 Lv. 250 · Minotaur 3 Lv. 275",sourceName:"Wikia · Shield List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Shield_List",status:"FUENTE COMUNITARIA",notes:"Shield List precisa los tres monstruos de Minotaur y las variantes de defensa; venta NPC 155.000."});
+patchLegacy("Escudos","Icy Shield",{stat:"Defensa: 54 +1 / 55 +2 / 56 +3",bonus:"Defense +1 / +2 / +3 según variante.",sell:"PENDIENTE",sourceName:"Wikia · Shield List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Shield_List",status:"PENDIENTE",notes:"Shield List lista las variantes 54+1, 55+2, 56+3 y Yeti Lv. 350; venta NPC aparece como desconocida. El valor anterior de 205.000 requiere verificación."});
+patchLegacy("Escudos","Lava Shield",{stat:"Defensa: 54 +1 / 55 +2 / 56 +3",bonus:"Defense +1 / +2 / +3 según variante.",sell:"PENDIENTE",drop:"Orthrus Lv. 400",sourceName:"Wikia · Shield List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Shield_List",status:"PENDIENTE",notes:"Shield List informa Orthrus Lv. 400 y deja la venta NPC sin dato."});
+patchLegacy("Pantalones","Titan Legs",{level:"650",stat:"Defensa: 58 · Titan XP: +2%",bonus:"Bonificación de experiencia Titan +2%.",buy:"No disponible en NPC",sell:"PENDIENTE",drop:"Drakon the Devourer",obtain:"Drop atribuido a Drakon the Devourer.",location:"Aparición de Drakon the Devourer; zona exacta variable/no confirmada.",sourceName:"Wikia · Titan Legs",sourceUrl:"https://rucoy-online.fandom.com/wiki/Titan_Legs",status:"FUENTE COMUNITARIA",notes:"La ficha comunitaria indica nivel requerido 650, 58 de armor y +2% Titan XP. No informa precio de venta NPC. No es dato oficial del parche; requiere confirmación dentro del juego."});
+patchLegacy("Escudos","Golden Shield",{stat:"Defensa: 60 +1 / 61 +2 / 62 +3",bonus:"Defense +1 / +2 / +3 según variante.",sell:"PENDIENTE",drop:"Demon Lv. 450",sourceName:"Wikia · Shield List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Shield_List",status:"PENDIENTE",notes:"Shield List informa Demon Lv. 450 y variantes 60+1/61+2/62+3; venta NPC desconocida."});
+patchLegacy("Botas","Frozen Boots",{sell:"120.000",drop:"Ice Dragon Lv. 320",sourceName:"Wikia · Boots List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Boots_List",status:"FUENTE COMUNITARIA",notes:"Boots List reporta nivel 325, defensa 24, venta NPC 120.000 y drop Ice Dragon Lv. 320; reemplaza el precio anterior N/D."});
+patchLegacy("Botas","Swift Boots",{level:"30",stat:"Defensa: 11 · Velocidad: +25",buy:"No",sell:"PENDIENTE",drop:"Slime Lord · Santa Claus / Evil Santa (nombres difieren según fuente)",sourceName:"Wikia · Boots List / Bosses",sourceUrl:"https://rucoy-online.fandom.com/wiki/Boots_List",status:"PENDIENTE",notes:"Corrección de lectura: Boots List muestra 11 de defensa y Speed +25; el HTML anterior había registrado velocidad +11. Las fuentes difieren entre Santa Claus y Evil Santa; venta NPC no indicada."});
+patchLegacy("Pociones","Greater Mana Potion",{sell:"75",sourceName:"Wikia · Potions",sourceUrl:"https://rucoy.fandom.com/wiki/Potions",status:"FUENTE COMUNITARIA",notes:"La tabla Potions indica venta NPC 75; corrige la diferencia anterior 50–75."});
+patchLegacy("Pociones","Super Mana Potion",{sell:"175",sourceName:"Wikia · Potions",sourceUrl:"https://rucoy.fandom.com/wiki/Potions",status:"FUENTE COMUNITARIA",notes:"La tabla Potions indica venta NPC 175; corrige la diferencia anterior 75–175."});
+patchLegacy("Pociones","Halloween Potion",{stat:"Transforma temporalmente el rostro del personaje (ojo, calabaza o zombi) durante 30 minutos.",sell:"PENDIENTE",sourceName:"Wikia · Potions List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Potions_List",status:"FUENTE COMUNITARIA",notes:"Potions List describe transformación en ojo, calabaza o zombi por media hora. La venta aparece como no disponible/no especificada."});
+patchLegacy("Mochilas","Silver Bag",{status:"PENDIENTE",sourceName:"Wikia · Backpacks / Backpack List",sourceUrl:"https://rucoy.fandom.com/wiki/Backpacks",notes:"Discrepancia de capacidad entre wikis: una de las listas indica 26; otra lista comunitaria indica 16. Se deja 26 por ahora; falta medirlo en el juego."});
+patchLegacy("Mochilas","Blue Bag",{status:"PENDIENTE",sourceName:"Wikia · Backpacks / Backpack List",sourceUrl:"https://rucoy.fandom.com/wiki/Backpacks",notes:"Discrepancia de capacidad entre wikis: una de las listas indica 32; otra lista comunitaria indica 24. Se deja 32 provisionalmente, pendiente de medir en juego."});
+patchLegacy("Mochilas","Backpack",{status:"PENDIENTE",sourceName:"Wikia · Backpacks / Backpack List",sourceUrl:"https://rucoy.fandom.com/wiki/Backpacks",notes:"Discrepancia de capacidad entre wikis: una de las listas indica 38; otra lista comunitaria indica 32. Se deja 38 provisionalmente, pendiente de medir en juego."});
+patchLegacy("Mochilas","Silver Backpack",{status:"PENDIENTE",sourceName:"Wikia · Backpacks / Backpack List",sourceUrl:"https://rucoy.fandom.com/wiki/Backpacks",notes:"Discrepancia de capacidad entre wikis: una de las listas indica 44; otra lista comunitaria indica 40. Se deja 44 provisionalmente, pendiente de medir en juego."});
+patchLegacy("Mochilas","Blue Backpack",{status:"PENDIENTE",sourceName:"Wikia · Backpacks / Backpack List",sourceUrl:"https://rucoy.fandom.com/wiki/Backpacks",notes:"La capacidad 48 coincide entre las listas consultadas; la lista comunitaria difiere en drops y en algunos nombres de monstruos. Revisar drop completo."});
+patchLegacy("Mochilas","Green Backpack",{status:"PENDIENTE",sourceName:"Wikia · Backpacks / Backpack List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Backpack_List",notes:"Una lista registra 56/58/60; otra lista comunitaria solo registra 56. Mantener rangos como variantes sin asignación clara hasta revisar forja."});
+patchLegacy("Mochilas","Dragon Backpack",{status:"PENDIENTE",sourceName:"Wikia · Backpacks / Backpack List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Backpack_List",notes:"Una lista registra 64/66/68; otra lista comunitaria solo registra 64 y otra da una venta NPC diferente. Confirmar variantes y precio."});
+patchLegacy("Mochilas","Icy Backpack",{status:"PENDIENTE",sourceName:"Wikia · Backpacks / Backpack List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Backpack_List",notes:"Una lista registra 72/74/76; otra lista comunitaria solo registra 72. Precio NPC no indicado."});
+patchLegacy("Pendientes","Healer Necklace",{drop:"Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Healer Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Healer_Necklace",status:"FUENTE COMUNITARIA",notes:"Página individual indica Healer +5%, sin requisito de nivel, sin precio NPC y drop de esos cinco jefes. Esto sustituye la lista previa incompleta."});
+patchLegacy("Pendientes","Recovery Necklace",{drop:"Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Recovery Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Recovery_Necklace",status:"FUENTE COMUNITARIA",notes:"Página individual indica Recovery +5%, sin requisito de nivel, sin precio NPC y drop de esos cinco jefes."});
+patchLegacy("Pendientes","Superior Healer Necklace",{drop:"Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Superior Healer Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Superior_Healer_Necklace",status:"FUENTE COMUNITARIA",notes:"Página individual indica Healer +10%, sin requisito de nivel, sin precio NPC y drop de esos cuatro jefes."});
+patchLegacy("Pendientes","Superior Recovery Necklace",{drop:"Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Superior Recovery Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Superior_Recovery_Necklace",status:"FUENTE COMUNITARIA",notes:"Página individual indica Recovery +10%, sin requisito de nivel, sin precio NPC y drop de esos cuatro jefes."});
+patchLegacy("Pendientes","Defense Necklace",{drop:"Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Defense Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Defense_Necklace",status:"FUENTE COMUNITARIA",notes:"Página individual confirma Defense +5 y estos jefes como fuente; sin compra ni venta NPC."});
+patchLegacy("Pendientes","Melee Necklace",{drop:"Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Equipment / Bosses",sourceUrl:"https://rucoy-online.fandom.com/wiki/Cerberus",status:"FUENTE COMUNITARIA",notes:"Cerberus lista Melee Necklace y la misma familia de drops de jefes aparece en las páginas de los accesorios. Verificar cada jefe individualmente."});
+patchLegacy("Pendientes","Distance Necklace",{drop:"Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Distance Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Distance_Necklace",status:"FUENTE COMUNITARIA",notes:"Página individual confirma Distance +5 y estos jefes como fuente; sin compra ni venta NPC."});
+patchLegacy("Pendientes","Magic Necklace",{drop:"Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Magic Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Magic_Necklace",status:"FUENTE COMUNITARIA",notes:"Página individual confirma Magic +5 y estos jefes como fuente; sin compra ni venta NPC."});
+patchLegacy("Pendientes","Superior Defense Necklace",{drop:"Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Superior Defense Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Superior_Defense_Necklace",status:"FUENTE COMUNITARIA",notes:"Página individual confirma Defense +10 y estos jefes como fuente; sin compra ni venta NPC."});
+patchLegacy("Pendientes","Superior Melee Necklace",{drop:"Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Superior Melee Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Superior_Melee_Necklace",status:"FUENTE COMUNITARIA",notes:"Página individual confirma Melee +10 y estos jefes como fuente; sin compra ni venta NPC."});
+patchLegacy("Pendientes","Superior Distance Necklace",{drop:"Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Superior Distance Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Equipment",status:"FUENTE COMUNITARIA",notes:"El drop se reporta para el conjunto de accesorios superiores; confirmar la ficha individual de esta variante."});
+patchLegacy("Pendientes","Superior Magic Necklace",{drop:"Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",sourceName:"Wikia · Superior Magic Necklace",sourceUrl:"https://rucoy-online.fandom.com/wiki/Equipment",status:"FUENTE COMUNITARIA",notes:"El drop se reporta para el conjunto de accesorios superiores; confirmar la ficha individual de esta variante."});
+patchLegacy("Jefes","Goblin Lord",{location:"Goblin City / Goblins III (la fuente más reciente describe Goblin City)",drop:"Oro (≈50.000 en página individual; otra lista general reporta 80.000 HP) · Life Ring · Healer Gloves (Left/Right) · Healer Belt",extra:"Primer jefe. Minion: Goblin. HP: 90.000 en página individual antigua; lista general de jefes: 80.000. La cifra de HP es contradictoria.",sourceName:"Wikia · Goblin Lord",sourceUrl:"https://rucoy-online.fandom.com/wiki/Goblin_Lord",status:"PENDIENTE",notes:"La tabla individual marca la página como versión antigua y presenta 90.000 HP; la tabla general indica 80.000. Los drops de Life Ring y piezas Healer sí aparecen en la página individual."});
+patchLegacy("Jefes","Kamon the Cursed",{location:"Mummy II (Mummy 2) / Mummy III en la wiki ES antigua",drop:"Oro (≈200.000 en página individual) · Soul Ring · Recovery Gloves (Left/Right) · Recovery Belt · Healer Belt",extra:"Jefe normal. No se indica nivel. La página individual dice que no tiene aviso de aparición por chat.",sourceName:"Wikia · Kamon The Cursed",sourceUrl:"https://rucoy-online.fandom.com/wiki/Kamon_The_Cursed",status:"FUENTE COMUNITARIA",notes:"La ubicación difiere entre fuentes: Mummy II en la página individual en inglés y Mummy III en la wiki española antigua."});
+patchLegacy("Jefes","Vampire King",{location:"Vampire II (Vampire 2)",drop:"Defense Ring · Melee Ring · Distance Ring · Magic Ring · Healer Helmet · Healer Armor · Healer Legs · Healer Belt · Oro (cantidad no indicada)",extra:"Jefe normal. Minion: Vampire Prince. HP/EXP en lista general: 350.000 / 400.000.",sourceName:"Wikia · Vampire King",sourceUrl:"https://rucoy-online.fandom.com/wiki/Vampire_King",status:"FUENTE COMUNITARIA",notes:"La ficha individual detalla cuatro anillos y piezas Healer; complementa la lista previa que solo indicaba anillos +5."});
+patchLegacy("Jefes","General Krinok",{location:"Lizard III (Lizard 3)",drop:"Superior Defense/Melee/Distance/Magic Ring · Recovery Set (Ultra Rare): Helmet, Armor, Gloves, Legs, Belt, Boots, Backpack · Healer Set (Ultra Rare): Helmet, Armor, Gloves, Legs, Belt, Boots · Healer Ring · Healer Necklace · Recovery Ring · Recovery Necklace · Healer Backpack · Oro (cantidad no indicada)",extra:"Jefe normal. Minion: Lizard Major. HP/EXP en lista general: 600.000 / 750.000.",sourceName:"Wikia · General Krinok",sourceUrl:"https://rucoy-online.fandom.com/wiki/General_Krinok",status:"FUENTE COMUNITARIA",notes:"Se amplió la lista de drops a partir de su tabla individual; las piezas de set indican Ultra Rare en la fuente cuando se especifica."});
+patchLegacy("Jefes","Slime Lord",{location:"World 1 / aparición aleatoria en superficie; la fuente cita Dragons, Zombies, Desert, Goblins, Drow I y Skeleton II, entre otros",drop:"Recovery Boots (Ultra Rare) · Healer Boots (Ultra Rare) · Swift Boots · Oro (cantidad no indicada)",extra:"Jefe de aparición aleatoria. Minion: Slime; puede invocar muchos. HP/EXP en lista general: 800.000 / 1.000.000.",sourceName:"Wikia · Slime Lord",sourceUrl:"https://rucoy-online.fandom.com/wiki/Slime_Lord",status:"FUENTE COMUNITARIA",notes:"La página individual explica que aparece aleatoriamente en la superficie; el catálogo antiguo solo indicaba Swift Boots."});
+patchLegacy("Jefes","Drow King",{location:"Drow III (wiki ES antigua); aparición/implementación no confirmada",drop:"Sin drop confirmado",extra:"La wiki española antigua lo describe como no implementado; la lista inglesa de jefes incluye Drow Queen en Drow II.",sourceName:"Wikia ES · Jefes / Bosses",sourceUrl:"https://rucoy-online.fandom.com/es/wiki/Jefes",status:"PENDIENTE",notes:"No confundir Drow King con Drow Queen. Se deja el registro anterior, pero no se afirma que sea un jefe activo."});
+patchLegacy("Jefes","Haunted Willow",{location:"Evento de Halloween; wiki ES antigua la sitúa en Drow I / Pueblo. Otra ficha reporta zona de Dragon I; ubicación exacta actual pendiente.",drop:"Golden Set (Ultra Rare): Helmet, Hood, Hat, Armor, Light Armor, Robe, Legs, Belt, Gloves, Boots · Rusted Golden Set (Mythic) · Boss Jewel · Halloween Potion / anillos +5 reportados por la wiki ES antigua",extra:"Jefe de Halloween. La ficha individual indica que es estático y no puede moverse de su spawn; reporta drops de set y Boss Jewel.",sourceName:"Wikia · Haunted Willow / Jefes ES",sourceUrl:"https://rucoy-online.fandom.com/wiki/Haunted_Willow",status:"PENDIENTE",notes:"Las listas de drops antiguas y la ficha individual difieren: la wiki ES menciona Halloween Potion y anillos +5; la ficha reciente enumera piezas Golden/Rusted y Boss Jewel. Se dejan ambos reportes hasta verificar."});
+patchLegacy("Jefes","Santa Claus / Evil Santa",{location:"Evento navideño; la ficha de Evil Santa lo ubica en Ice I. La wiki ES antigua indica entrada a Dragon.",drop:"Recovery Set (Legendary) · Healer Set (Legendary) · Superior Healer Ring/Necklace · Superior Recovery Ring/Necklace · Golden Armor/Light Armor/Robe (Legendary) · Christmas Candy / anillos +10 / Swift Boots / Spiked Ring (wiki ES antigua)",extra:"Jefe estacional de Navidad. Minion: Healer Elf. La ubicación puede variar o ser movida durante el evento.",sourceName:"Wikia · Evil Santa / Jefes ES",sourceUrl:"https://rucoy-online.fandom.com/wiki/Evil_Santa",status:"PENDIENTE",notes:"La ficha inglesa actual enumera equipo Recovery/Healer Legendary y piezas Golden; la wiki española antigua agrega Christmas Candy, anillos +10, Swift Boots y Spiked Ring. También hay discrepancia de ubicación (Ice I vs entrada Dragon)."});
+
+
+const accessoryData = [
+{cat:"Anillos",name:"Healer Ring",level:"—",stat:"Healer: +5%",bonus:"Comparte el efecto de curación de pociones con un compañero de equipo cercano, según el conjunto Healer.",buy:"No disponible en NPC",sell:"No indicado",drop:"Goliath · General Krinok (tablas de drops individuales)",obtain:"Drop de jefes; forma parte del Healer Set.",location:"Jefes Goliath y General Krinok según tablas comunitarias.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Healer Ring / Healer Set",sourceUrl:"https://rucoy-online.fandom.com/wiki/Healer_Ring",notes:"La lista Rings List confirma el efecto Healer +5% y ausencia de requisito de nivel. Las páginas de Goliath y General Krinok incluyen Healer Ring en sus drops.",icon:"💍"},
+{cat:"Anillos",name:"Recovery Ring",level:"—",stat:"Recovery: +5%",bonus:"Aumenta la recuperación proporcionada por pociones, según el conjunto Recovery.",buy:"No disponible en NPC",sell:"No indicado",drop:"Goliath · General Krinok (tablas de drops individuales)",obtain:"Drop de jefes; forma parte del Recovery Set.",location:"Jefes Goliath y General Krinok según tablas comunitarias.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Recovery Ring / Recovery Set",sourceUrl:"https://rucoy-online.fandom.com/wiki/Recovery_Ring",notes:"La ficha individual indica Recovery +5% y no señala nivel ni precio NPC. Los jefes que la sueltan se toman de sus tablas individuales.",icon:"💍"},
+{cat:"Anillos",name:"Superior Healer Ring",level:"—",stat:"Healer: +10%",bonus:"Comparte curación con un aliado; bonificación superior de Healer.",buy:"No disponible en NPC",sell:"No indicado",drop:"Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",obtain:"Drop de jefes; forma parte del Healer Set.",location:"Jefes indicados en la ficha comunitaria.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Superior Healer Ring",sourceUrl:"https://rucoy-online.fandom.com/wiki/Superior_Healer_Ring",notes:"La ficha individual confirma Healer +10%, sin nivel requerido ni precio NPC.",icon:"💍"},
+{cat:"Anillos",name:"Superior Recovery Ring",level:"—",stat:"Recovery: +10%",bonus:"Aumenta la recuperación de pociones; bonificación superior de Recovery.",buy:"No disponible en NPC",sell:"No indicado",drop:"Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",obtain:"Drop de jefes; forma parte del Recovery Set.",location:"Jefes indicados en la ficha comunitaria.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Superior Recovery Ring",sourceUrl:"https://rucoy-online.fandom.com/wiki/Superior_Recovery_Ring",notes:"La ficha individual confirma Recovery +10%, sin nivel requerido ni precio NPC.",icon:"💍"},
+{cat:"Anillos",name:"Superior Defense Ring",level:"—",stat:"Armadura: +1 · Defense: +10",bonus:"Defense +10.",buy:"No disponible en NPC",sell:"No indicado",drop:"General Krinok · Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",obtain:"Drop de jefes.",location:"Jefes indicados en la ficha comunitaria.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Superior Defense Ring",sourceUrl:"https://rucoy-online.fandom.com/wiki/Superior_Defense_Ring",notes:"La ficha individual confirma Defense +10, armadura +1 según Rings List y no reporta precio NPC.",icon:"💍"},
+{cat:"Anillos",name:"Superior Melee Ring",level:"—",stat:"Armadura: +1 · Melee: +10",bonus:"Melee +10.",buy:"No disponible en NPC",sell:"No indicado",drop:"General Krinok · Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",obtain:"Drop de jefes.",location:"Jefes indicados en las listas comunitarias.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Rings List / Bosses",sourceUrl:"https://rucoy-online.fandom.com/wiki/Rings_List",notes:"Rings List confirma el atributo Melee +10; las tablas de los jefes indican los drops de anillos superiores. Página individual y precio NPC pendientes de enlace directo.",icon:"💍"},
+{cat:"Anillos",name:"Superior Distance Ring",level:"—",stat:"Armadura: +1 · Distance: +10",bonus:"Distance +10.",buy:"No disponible en NPC",sell:"No indicado",drop:"General Krinok · Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",obtain:"Drop de jefes.",location:"Jefes indicados en la ficha comunitaria.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Superior Distance Ring",sourceUrl:"https://rucoy-online.fandom.com/wiki/Superior_Distance_Ring",notes:"La ficha individual confirma Distance +10 y ausencia de precio NPC.",icon:"💍"},
+{cat:"Anillos",name:"Superior Magic Ring",level:"—",stat:"Armadura: +1 · Magic: +10",bonus:"Magic +10.",buy:"No disponible en NPC",sell:"No indicado",drop:"General Krinok · Goliath · Zarron Bravehorn · Cerberus · Haunted Willow · Evil Santa",obtain:"Drop de jefes.",location:"Jefes indicados en la ficha comunitaria.",status:"FUENTE COMUNITARIA",sourceName:"Wikia · Superior Magic Ring",sourceUrl:"https://rucoy-online.fandom.com/wiki/Superior_Magic_Ring",notes:"La ficha individual confirma Magic +10 y ausencia de precio NPC.",icon:"💍"},
+{cat:"Guantes",name:"Frozen Glove Right",level:"300",stat:"Defensa: 16",bonus:"No se indica buff adicional.",buy:"No disponible en NPC",sell:"90.000 (lista comunitaria)",drop:"No indicado",obtain:"Drop/obtención no especificada en la lista consultada.",location:"Zona Frozen; monstruo exacto pendiente.",status:"PENDIENTE",sourceName:"Rucoy Wiki · Gloves",sourceUrl:"https://rucoy.fandom.com/wiki/Gloves",notes:"La lista comunitaria registra Frozen Right Glove Lv. 300, defensa 16 y venta 90.000, pero no especifica monstruo que lo suelta.",icon:"🧤"},
+{cat:"Guantes",name:"Frozen Glove Left",level:"300",stat:"Defensa: 16",bonus:"No se indica buff adicional.",buy:"No disponible en NPC",sell:"90.000 (lista comunitaria)",drop:"No indicado",obtain:"Drop/obtención no especificada en la lista consultada.",location:"Zona Frozen; monstruo exacto pendiente.",status:"PENDIENTE",sourceName:"Rucoy Wiki · Gloves",sourceUrl:"https://rucoy.fandom.com/wiki/Gloves",notes:"La lista comunitaria registra Frozen Left Glove Lv. 300, defensa 16 y venta 90.000, pero no especifica monstruo que lo suelta.",icon:"🧤"}
+];
+
+// Afinar los anillos ya presentes: separar los anillos +5 de sus versiones superiores +10.
+patchLegacy("Anillos","Defense Ring",{stat:"Armadura: +1 · Defense: +5",bonus:"Defense +5.",drop:"Vampire King · Haunted Willow",sourceName:"Wikia · Rings List / Defense Ring",sourceUrl:"https://rucoy-online.fandom.com/wiki/Rings_List",status:"FUENTE COMUNITARIA",notes:"Se separa de Superior Defense Ring (+10), que ahora tiene ficha propia. La wiki española antigua agrupa +5 y +10 bajo el mismo nombre."});
+patchLegacy("Anillos","Magic Ring",{stat:"Armadura: +1 · Magic: +5",bonus:"Magic +5.",drop:"Vampire King · Haunted Willow",sourceName:"Wikia · Rings List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Rings_List",status:"FUENTE COMUNITARIA",notes:"Se separa de Superior Magic Ring (+10), que ahora tiene ficha propia. El drop de +5 se atribuye a Vampire King y Haunted Willow en las tablas comunitarias."});
+patchLegacy("Anillos","Melee Ring",{stat:"Armadura: +1 · Melee: +5",bonus:"Melee +5.",drop:"Vampire King · Haunted Willow",sourceName:"Wikia · Rings List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Rings_List",status:"FUENTE COMUNITARIA",notes:"Se separa de Superior Melee Ring (+10), que ahora tiene ficha propia."});
+patchLegacy("Anillos","Distance Ring",{stat:"Armadura: +1 · Distance: +5",bonus:"Distance +5.",drop:"Vampire King · Haunted Willow",sourceName:"Wikia · Rings List",sourceUrl:"https://rucoy-online.fandom.com/wiki/Rings_List",status:"FUENTE COMUNITARIA",notes:"Se separa de Superior Distance Ring (+10), que ahora tiene ficha propia. La versión española antigua también incluye General Krinok, pero su tabla individual lista anillos superiores."});
+patchLegacy("Anillos","Spiked Ring",{stat:"Armadura: +1 · Critical Chance: 2,5% · Critical Damage: 2,5%",bonus:"Probabilidad de crítico +2,5% y daño crítico +2,5%.",drop:"Evil Santa · Haunted Willow",sell:"No indicado",sourceName:"Wikia · Spiked Ring",sourceUrl:"https://rucoy-online.fandom.com/wiki/Spiked_Ring",status:"FUENTE COMUNITARIA",notes:"La ficha individual indica nivel 45, los dos buffs de 2,5% y drop de Evil Santa o Haunted Willow. No informa venta NPC."});
+
+// Las fuentes categoriales dan trazabilidad a los registros heredados aunque su valor individual siga pendiente.
+const categorySources={
+  Armaduras:["Wikia · Armor List","https://rucoy-online.fandom.com/wiki/Armor_List"],
+  Escudos:["Wikia · Shield List","https://rucoy-online.fandom.com/wiki/Shield_List"],
+  Botas:["Wikia · Boots List","https://rucoy-online.fandom.com/wiki/Boots_List"],
+  Cascos:["Wikia · Helmet List","https://rucoy-online.fandom.com/wiki/Helmet_List"],
+  Pantalones:["Wikia · Legs List","https://rucoy-online.fandom.com/wiki/Legs_List"],
+  Cinturones:["Rucoy Wiki · Belts","https://rucoy.fandom.com/wiki/Belts"],
+  Guantes:["Rucoy Wiki · Gloves","https://rucoy.fandom.com/wiki/Gloves"],
+  Pociones:["Rucoy Wiki · Potions","https://rucoy.fandom.com/wiki/Potions"],
+  Anillos:["Wikia · Rings List","https://rucoy-online.fandom.com/wiki/Rings_List"],
+  Pendientes:["Wikia · Pendants List","https://rucoy-online.fandom.com/wiki/Pendants_List"]
+};
+for(const x of data){if(categorySources[x.cat]&&!x.sourceUrl){x.sourceName=categorySources[x.cat][0];x.sourceUrl=categorySources[x.cat][1];}}
+
+const titanAdditions = [
+{cat:"Guantes",name:"Titan Glove Right",level:"600",stat:"Defensa: 23 · Titan XP: +1%",bonus:"La base de datos comunitaria indica que aporta 1% extra de Titan XP.",buy:"No disponible en NPC",sell:"PENDIENTE",drop:"PENDIENTE",obtain:"PENDIENTE: fuente de obtención no detallada en la ficha consultada.",location:"PENDIENTE",status:"FUENTE COMUNITARIA",sourceName:"Rucoy Kingdom · Titan Glove Right",sourceUrl:"https://rucoykingdom.com/?!=/items/titan_glove_right",notes:"La ficha comunitaria indica nivel 600, 23 de armor y la descripción “Gain an extra 1% from titans”. No publica precio NPC ni monstruo de drop. Confirmar dentro del juego.",icon:"🧤"},
+{cat:"Guantes",name:"Titan Glove Left",level:"—",stat:"PENDIENTE",bonus:"PENDIENTE: no se recuperaron estadísticas individuales fiables para el guante izquierdo.",buy:"No disponible en NPC (pendiente de confirmar)",sell:"PENDIENTE",drop:"PENDIENTE",obtain:"PENDIENTE",location:"PENDIENTE",status:"PENDIENTE",sourceName:"Rucoy Kingdom · Items",sourceUrl:"https://www.rucoykingdom.com/?!=/items",notes:"La lista comunitaria incluye Titan Glove Left, pero no aporta aquí sus estadísticas individuales. No se copian automáticamente las del guante derecho.",icon:"🧤"},
+{cat:"Cinturones",name:"Titan Belt",level:"—",stat:"PENDIENTE",bonus:"PENDIENTE",buy:"No disponible en NPC (pendiente de confirmar)",sell:"PENDIENTE",drop:"PENDIENTE",obtain:"PENDIENTE",location:"PENDIENTE",status:"PENDIENTE",sourceName:"Rucoy Kingdom · Items",sourceUrl:"https://www.rucoykingdom.com/?!=/items",notes:"El nombre Titan Belt aparece en el inventario comunitario de objetos. No se encontró una ficha individual verificable con nivel, defensa, drop ni precio. No completar por analogía.",icon:"🟡"},
+{cat:"Botas",name:"Titan Boots",level:"—",stat:"PENDIENTE",bonus:"PENDIENTE",buy:"No disponible en NPC (pendiente de confirmar)",sell:"PENDIENTE",drop:"PENDIENTE",obtain:"PENDIENTE",location:"PENDIENTE",status:"PENDIENTE",sourceName:"Rucoy Kingdom · Items",sourceUrl:"https://www.rucoykingdom.com/?!=/items",notes:"El nombre Titan Boots aparece en el inventario comunitario de objetos. No se encontró una ficha individual verificable con nivel, defensa, drop ni precio. No confundir con objetos Titan de otros juegos.",icon:"🥾"}
+];
+data.push(...weaponData, ...bossData, ...accessoryData, ...titanAdditions);
+data.forEach(x=>{
+  const oldStatus=x.status||"";
+  if(x.cat==="Jefes"){
+    // Los jefes no muestran ni conservan campos de compra/venta NPC.
+    delete x.buy; delete x.sell;
+    const bossLocations={"Slime Lord":"No indicado en la fuente comunitaria consultada","Goblin Lord":"Goblins III","Kamon the Cursed":"Mummy III","Vampire King":"Vampire II","Drow King":"Drow III (aparición/implementación por verificar)","General Krinok":"Lizard III","Haunted Willow":"Drow I / Pueblo (wiki ES); evento de Halloween (otra fuente)","Santa Claus / Evil Santa":"Entrada a Dragon (evento navideño; fechas indicadas por la wiki: 25–30 de diciembre)"};
+    x.location=x.location||bossLocations[x.name]||"Ubicación pendiente";
+    x.extra=x.extra||x.stat||"Información adicional pendiente";
+  } else {
+    x.buy=x.buy||"PENDIENTE"; x.sell=x.sell||"PENDIENTE";
+    x.location=x.location||((x.buy!=="No"&&x.buy!=="No aplica")?"Gear Merchant (Town I / Town II) y/o drop indicado":"Zona exacta no especificada");
+    x.obtain=x.obtain||((x.buy!=="No"&&x.buy!=="No aplica")?"Compra a NPC y/o drop indicado":"Drop indicado");
+    x.bonus=x.bonus||"No detallada.";
+  }
+  x.originalStatus=oldStatus;
+  if(!x.status || !["CONFIRMADO","FUENTE COMUNITARIA","PENDIENTE"].includes(x.status)){
+    x.status=pendingPattern.test(oldStatus+" "+(x.sell||""))?"PENDIENTE":"FUENTE COMUNITARIA";
+  }
+  x.sourceName=x.sourceName||sourceLegacy;
+  x.icon=x.icon||categoryIcons[x.cat]||"📦";
+  x.notes=x.notes|| (oldStatus?"Antes figuraba como: "+oldStatus:"Todavía no tiene una fuente individual.");
+  if(x.cat==="Jefes"){
+    x.notes=(x.notes?x.notes+" ":"")+"En esta ficha no aplican precios de compra ni venta NPC.";
+  }
+});
+
+function esc(v){return String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));}
+function stateClass(s){return s==="CONFIRMADO"?"confirmed":s==="PENDIENTE"?"pending":"community";}
+function levelNumber(v){const raw=String(v??"").trim();if(!raw||raw==="—"||raw==="-")return Number.MAX_SAFE_INTEGER;const n=parseInt(raw.replace(/[^0-9]/g,""),10);return Number.isFinite(n)?n:Number.MAX_SAFE_INTEGER;}
+function sourceMarkup(x){return x.sourceUrl?`<a class="source-link" href="${esc(x.sourceUrl)}" target="_blank" rel="noopener noreferrer">Fuente: ${esc(x.sourceName)} ↗</a>`:`<span class="source-link">Fuente: ${esc(x.sourceName)}</span>`;}
+function detail(label,value,wide=false){return `<div class="detail${wide?' wide':''}"><small>${esc(label)}</small><div>${esc(value||"PENDIENTE")}</div></div>`;}
+function potionPricesMarkup(x){
+  if(!x.quantities)return "";
+  return `<div class="potion-prices"><strong>Compra por cantidad</strong><div>${esc(x.quantityBuy||"PENDIENTE")}</div><strong>Venta por cantidad</strong><div>${esc(x.quantitySell||"PENDIENTE")}</div><small>${esc(x.quantityNote||"Los totales por lote son cálculos basados en el precio unitario listado.")}</small></div>`;
+}
+function renderCard(x){
+  const boss=x.cat==="Jefes";
+  const icon=x.icon||categoryIcons[x.cat]||"📦";
+  const head=`<div class="card-head"><div class="pixel-icon" aria-label="Icono representativo; no es sprite oficial">${esc(icon)}</div><div class="card-title"><h2>${esc(x.name)}</h2><div class="level">${esc(x.cat)} · ${boss?"Jefe":"Nivel requerido: "+(x.level==="—"?"No indicado":x.level)}</div></div><span class="state ${stateClass(x.status)}">${esc(x.status)}</span></div>`;
+  if(boss){
+    return `<article class="card boss-card">${head}<div class="card-body"><div class="stats"><div class="stat"><small>Nivel</small><b>${esc(x.level||"No indicado")}</b></div><div class="stat"><small>Ubicación / aparición</small><b>${esc(x.location||"PENDIENTE")}</b></div></div><p class="boss-drops"><strong>Drops:</strong> ${esc(x.drop||"PENDIENTE")}</p><p><strong>Información adicional:</strong> ${esc(x.extra||x.stat||"PENDIENTE")}</p></div><details><summary>Ficha del jefe y verificación</summary><div class="details-grid">${detail("Nombre",x.name)}${detail("Nivel del jefe",x.level||"No indicado")}${detail("Ubicación",x.location||"PENDIENTE")}${detail("Drops reportados",x.drop||"PENDIENTE",true)}${detail("Información adicional",x.notes||"PENDIENTE",true)}${detail("Estado",x.status)}${detail("Fuente",x.sourceName,true)}</div>${sourceMarkup(x)}</details></article>`;
+  }
+  const stat=x.stat||"PENDIENTE";
+  return `<article class="card">${head}<div class="card-body"><div class="stats"><div class="stat"><small>Daño / defensa / efecto</small><b>${esc(stat)}</b></div><div class="stat"><small>Bonificaciones / buffs</small><b>${esc(x.bonus||"No detallada")}</b></div><div class="stat"><small>Compra NPC</small><b>${esc(x.buy||"PENDIENTE")}</b></div><div class="stat"><small>Venta NPC</small><b>${esc(x.sell||"PENDIENTE")}</b></div></div><p><strong>Dónde se consigue:</strong> ${esc(x.obtain||x.location||"PENDIENTE")}</p><p><strong>Monstruos que lo sueltan:</strong> ${esc(x.drop||"PENDIENTE")}</p>${x.cat==="Pociones"?potionPricesMarkup(x):""}</div><details><summary>Ficha completa · datos y procedencia</summary><div class="details-grid">${detail("Nombre",x.name)}${detail("Nivel requerido del objeto",x.level==="—"?"No indicado":x.level)}${detail("Estadística principal",stat,true)}${detail("Bonificaciones y buffs",x.bonus||"No detallada",true)}${detail("Lugar / método de obtención",x.obtain||x.location||"PENDIENTE",true)}${detail("Monstruos que lo sueltan",x.drop||"PENDIENTE",true)}${detail("Compra NPC",x.buy||"PENDIENTE")}${detail("Venta NPC",x.sell||"PENDIENTE")}${x.cat==="Pociones"?detail("Precios por cantidad",x.quantityBuy||"PENDIENTE",true)+detail("Venta por cantidad",x.quantitySell||"PENDIENTE",true)+detail("Presentación / cantidades",x.quantities||"PENDIENTE",true)+detail("Nota de precios",x.quantityNote||"PENDIENTE",true):""}${detail("Notas / discrepancias",x.notes||"Sin observaciones",true)}${detail("Estado de verificación",x.status)}${detail("Fuente",x.sourceName,true)}</div>${sourceMarkup(x)}</details></article>`;
+}
+let category="Todos";
+function render(){
+  const q=search.value.toLocaleLowerCase("es").trim();
+  const st=statusFilter.value;
+  let list=data.filter(x=>{
+    const text=[x.name,x.cat,x.stat,x.bonus,x.drop,x.level,x.buy,x.sell,x.obtain,x.location,x.notes,x.sourceName,x.status].join(" ").toLocaleLowerCase("es");
+    return (category==="Todos"||x.cat===category)&&(!q||text.includes(q))&&(st==="all"||x.status===st);
+  });
+  list.sort((a,b)=>(levelNumber(a.level)-levelNumber(b.level))||a.name.localeCompare(b.name));
+  items.innerHTML=list.map(renderCard).join("");
+  count.textContent=`${list.length} ficha(s) · ${data.length} registros totales · ordenadas por nivel (menor a mayor) · ${category==="Todos"?"Todas las categorías":category}`;
+  empty.style.display=list.length?"none":"block";
+  const counts=allCategories.map(c=>`${c}: ${data.filter(x=>x.cat===c).length}`).join(" · ");
+  categoryCounts.textContent=counts;
+  document.querySelectorAll('.tab').forEach(b=>{const active=b.dataset.cat===category;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?"true":"false");});
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;render();}));
+document.getElementById('showAll').addEventListener('click',()=>{category="Todos";statusFilter.value="all";render();});
+search.addEventListener('input',render);statusFilter.addEventListener('change',render);render();
+
+</script>
+</body></html>
